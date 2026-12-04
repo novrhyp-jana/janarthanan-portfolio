@@ -1,0 +1,2507 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JANARTHANAN MOHAN — All-Rounder Engineer | Metal Blood Portfolio</title>
+
+  <!-- Google Fonts: Anton, Inter, JetBrains Mono, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            script: ['Caveat', 'cursive'],
+          },
+          colors: {
+            obsidian: '#050507',
+            card: '#0B0B0E',
+            hovercard: '#121217',
+            hairline: '#1E1E24',
+            blood: {
+              deep: '#7F1D1D',
+              base: '#991B1B',
+              bright: '#DC2626',
+              glow: '#EF4444',
+            },
+            figma: '#38BDF8',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #050507;
+      --bg-card: #0B0B0E;
+      --bg-hover: #121217;
+      --border-hairline: #1E1E24;
+      --blood-deep: #7F1D1D;
+      --blood-base: #991B1B;
+      --blood-bright: #DC2626;
+      --blood-glow: #EF4444;
+      --figma-cyan: #38BDF8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: #F4F4F5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Dark Metallic Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #050507; }
+    ::-webkit-scrollbar-thumb { background: #1E1E24; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #DC2626; }
+
+    /* Metallic Obsidian Cards */
+    .metal-card {
+      background: linear-gradient(145deg, #0E0E13 0%, #09090C 100%);
+      border: 1px solid #1E1E24;
+    }
+    .metal-card:hover {
+      background: linear-gradient(145deg, #14141B 0%, #0D0D11 100%);
+    }
+
+    /* Glowing Metal Blood Primary CTA */
+    .blood-cta {
+      background: linear-gradient(135deg, #991B1B 0%, #DC2626 52%, #7F1D1D 100%);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 0 24px rgba(220, 38, 38, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .blood-cta:hover {
+      filter: brightness(1.12);
+      box-shadow: 0 0 34px rgba(239, 68, 68, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Deep Metal Blood Crimson Manifesto Card */
+    .metal-blood-card {
+      background: linear-gradient(155deg, #991B1B 0%, #7F1D1D 55%, #450A0A 100%);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      box-shadow: 0 20px 50px rgba(127, 29, 29, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* Seamless Bottom Fade Mask so Head/Shoulders Stay Razor-Sharp Over PORTFOLIO */
+    .portrait-cutout-mask {
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
+      filter: contrast(1.06) saturate(1.04);
+    }
+
+    /* Preloader Sequential Pulsing Three Dots */
+    @keyframes initDotPulse {
+      0%, 100% { opacity: 0.2; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); color: #EF4444; }
+    }
+    .init-dot {
+      display: inline-block;
+      animation: initDotPulse 1.1s infinite ease-in-out;
+    }
+    .init-dot-1 { animation-delay: 0s; }
+    .init-dot-2 { animation-delay: 0.2s; }
+    .init-dot-3 { animation-delay: 0.4s; }
+
+    /* Hero Scroll-Scrubbed Figma Frame Around Portrait */
+    #hero-figma-frame {
+      border: 1px solid rgba(56, 189, 248, 0.85);
+      background: rgba(56, 189, 248, 0.04);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.14);
+      will-change: opacity, transform;
+    }
+
+    /* Sections 2-7 Scroll-Gated Build States */
+    [data-build] {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-build].built {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    [data-build].reset-instant {
+      transition: none !important;
+      opacity: 0 !important;
+      transform: translateY(14px) !important;
+    }
+
+    /* Smooth Project Filter Fade & Expansion */
+    .project-card-anim {
+      transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+    .project-card-entering {
+      opacity: 0;
+      transform: scale(0.985) translateY(8px);
+    }
+
+    /* Figma Wireframe Selection Overlay Box */
+    .figma-box {
+      position: absolute;
+      border: 1px solid #38BDF8;
+      background: rgba(56, 189, 248, 0.08);
+      pointer-events: none;
+      transition: opacity 0.38s ease, transform 0.32s ease;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.16);
+    }
+    .figma-box.dissolving {
+      opacity: 0;
+      transform: scale(1.012);
+    }
+    .figma-handle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #38BDF8;
+    }
+    .figma-handle.pulse-handle {
+      animation: handlePulse 0.45s ease-in-out 2;
+    }
+    @keyframes handlePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); }
+      50% { transform: scale(1.9); box-shadow: 0 0 10px 2px rgba(56, 189, 248, 0.9); }
+    }
+    .figma-handle.tl { top: -2px; left: -2px; }
+    .figma-handle.tr { top: -2px; right: -2px; }
+    .figma-handle.bl { bottom: -2px; left: -2px; }
+    .figma-handle.br { bottom: -2px; right: -2px; }
+
+    .figma-badge {
+      position: absolute;
+      top: -16px;
+      left: -1px;
+      background: #0EA5E9;
+      color: #F4F4F5;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 600;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 2px;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+
+    /* Sleek White Agent Cursor with Subtle Crimson Outer Glow */
+    .agent-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.75)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+      transition: opacity 0.35s ease;
+    }
+
+    /* Click Ripple Effect */
+    .cursor-ripple {
+      position: fixed;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      border: 1.5px solid #38BDF8;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0.95;
+      animation: rippleOut 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes rippleOut {
+      to {
+        transform: translate(-50%, -50%) scale(1.9);
+        opacity: 0;
+      }
+    }
+
+    /* Accordion Smooth Expand (Zero Clipping) */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner { overflow: hidden; }
+
+    #toast-container { pointer-events: none; }
+  </style>
+</head>
+
+<body class="bg-obsidian text-zinc-100 selection:bg-blood-bright selection:text-white relative">
+
+  <!-- Hidden File Input for Live Portrait Upload -->
+  <input id="portrait-file-input" type="file" accept="image/*" class="hidden" />
+
+  <!-- ========================================================= -->
+  <!-- 1. PRELOADER OVERLAY (16 Orbiting Cursors + JM Monogram)  -->
+  <!-- ========================================================= -->
+  <div id="preloader" class="fixed inset-0 z-[9990] bg-obsidian flex flex-col items-center justify-center transition-opacity duration-500">
+    <div class="relative flex items-center justify-center">
+      <div class="absolute w-40 h-40 rounded-full bg-blood-bright/30 blur-3xl animate-pulse"></div>
+      <svg class="w-16 h-16 relative z-10" viewBox="0 0 72 72" fill="none" aria-label="JM Monogram">
+        <polygon points="36,4 66,20 66,52 36,68 6,52 6,20" stroke="#DC2626" stroke-width="2" fill="rgba(153,27,27,0.22)" />
+        <path d="M29 22V42C29 46.5 25.5 49 21 49C18.5 49 16.8 48 15.8 46.5" stroke="#F4F4F5" stroke-width="3" stroke-linecap="square" />
+        <path d="M22 22H32" stroke="#EF4444" stroke-width="2.5" />
+        <path d="M37 48V22L45.5 36L54 22V48" stroke="#EF4444" stroke-width="3" stroke-linecap="square" />
+      </svg>
+    </div>
+    <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.28em] text-zinc-400 flex items-center gap-0.5">
+      <span>INITIALIZING PROFILE</span>
+      <span class="init-dot init-dot-1">.</span>
+      <span class="init-dot init-dot-2">.</span>
+      <span class="init-dot init-dot-3">.</span>
+    </p>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- NON-BLOCKING OVERLAY LAYERS (Wireframes & Cursors)        -->
+  <!-- ========================================================= -->
+  <div id="wireframe-layer" class="absolute inset-0 pointer-events-none z-40 overflow-hidden"></div>
+  <div id="cursor-layer" class="fixed inset-0 pointer-events-none z-[9999] overflow-hidden"></div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed top-20 right-5 z-[9995] flex flex-col gap-2"></div>
+
+  <!-- ========================================================= -->
+  <!-- 4. STICKY TOP NAVBAR (Hidden at scroll 0, slides down)    -->
+  <!-- ========================================================= -->
+  <header id="top-navbar" style="opacity: 0; transform: translateY(-100%);"
+          class="fixed top-0 inset-x-0 h-16 z-30 bg-obsidian/85 backdrop-blur-md border-b border-hairline will-change-transform">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 rounded-lg bg-blood-deep/45 border border-blood-bright/55 flex items-center justify-center group-hover:border-blood-glow transition-colors">
+          <span class="font-display text-sm tracking-wider text-white">J<span class="text-blood-glow">M</span></span>
+        </div>
+        <span class="font-mono text-xs sm:text-sm font-semibold tracking-wider text-zinc-100">
+          JANARTHANAN
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-[11px] font-medium uppercase tracking-widest text-zinc-400">
+        <a href="#projects" class="hover:text-zinc-100 transition-colors">Projects</a>
+        <a href="#stack" class="hover:text-zinc-100 transition-colors">Stack</a>
+        <a href="#craft" class="hover:text-zinc-100 transition-colors">Craft</a>
+        <a href="#about" class="hover:text-zinc-100 transition-colors">About</a>
+        <a href="#experience" class="hover:text-zinc-100 transition-colors">Experience</a>
+        <a href="#contact" class="hover:text-zinc-100 transition-colors">Contact</a>
+      </nav>
+
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdt95lgrwYOLEyCcYoNLYw3ygUqza60871XRVCZaO4oK5hIsg/viewform?usp=header"
+         target="_blank" rel="noopener noreferrer"
+         class="blood-cta px-4 py-2 rounded-full text-xs font-semibold tracking-wide text-white">
+        Hire / Contact →
+      </a>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT                                              -->
+  <!-- ========================================================= -->
+  <main class="relative z-10">
+
+    <!-- ======================================================= -->
+    <!-- SECTION 1: 280vh SCROLL-SCRUBBED PARTICLE PORTRAIT HERO -->
+    <!-- ======================================================= -->
+    <section id="hero" data-section="1" class="relative h-[280vh] border-b border-hairline">
+      <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+
+        <!-- Layer A (z-5): Deep Crimson Ambient Rim Glow Behind Portrait -->
+        <div id="hero-rim-glow" style="opacity: 0;"
+             class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-blood-bright/25 blur-[130px] pointer-events-none z-[5]"></div>
+
+        <!-- Layer B (z-10): Giant Condensed Crimson PORTFOLIO Backdrop -->
+        <div id="hero-portfolio-bg" style="opacity: 0;"
+             class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-none select-none z-10">
+          <span class="font-display uppercase text-blood-bright/90 leading-[0.82] whitespace-nowrap"
+                style="font-size: clamp(5.5rem, 19.5vw, 19rem);">
+            PORTFOLIO
+          </span>
+        </div>
+
+        <!-- Layer C (z-15): Razor-Sharp Cutout Portrait Crossfade (./janaaa.png, uploaded PNG, or SVG cutout fallback) -->
+        <div id="hero-portrait-wrap" style="opacity: 0; transform: scale(0.985);"
+             class="absolute inset-x-0 bottom-0 h-[92vh] max-h-[840px] flex items-end justify-center pointer-events-none z-[15] will-change-transform">
+          <img id="hero-portrait-img"
+               alt="Janarthanan Mohan"
+               class="h-full w-auto object-contain object-bottom portrait-cutout-mask select-none" />
+        </div>
+
+        <!-- Layer C2 (z-25): Figma Selection Bounding Frame Around Portrait During Assembly -->
+        <div id="hero-figma-frame" style="opacity: 0;"
+             class="absolute pointer-events-none z-[25]">
+          <span class="figma-handle tl"></span>
+          <span class="figma-handle tr"></span>
+          <span class="figma-handle bl"></span>
+          <span class="figma-handle br"></span>
+          <span id="hero-figma-dim-top" class="figma-badge">460×580</span>
+          <span id="hero-figma-dim-bottom"
+                class="absolute -bottom-5 left-1/2 -translate-x-1/2 bg-sky-500 text-zinc-100 font-mono text-[9px] font-semibold leading-none px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">
+            PORTRAIT_CUTOUT.PNG
+          </span>
+        </div>
+
+        <!-- Layer D (z-20): Full-Bleed Particle Portrait Canvas (3,200+ particles) -->
+        <canvas id="particle-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+        <!-- Bottom Linear-Gradient Fade into #050507 -->
+        <div id="hero-bottom-fade" style="opacity: 0;"
+             class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-obsidian via-obsidian/85 to-transparent pointer-events-none z-[22]"></div>
+
+        <!-- Screen 0 Scroll Cue (Visible only at Scroll = 0%) -->
+        <div id="hero-scroll-cue" class="absolute bottom-20 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex flex-col items-center gap-2 transition-opacity duration-300">
+          <span class="font-mono text-[10px] uppercase tracking-[0.28em] text-zinc-500">SCROLL TO ASSEMBLE</span>
+          <span class="w-px h-7 bg-gradient-to-b from-blood-glow/80 to-transparent animate-pulse"></span>
+        </div>
+
+        <!-- Layer E (z-30): Gliding Name Element (Centered at Scroll 0 -> Left Column) -->
+        <div id="hero-name-glider" class="fixed md:absolute z-30 pointer-events-none text-center will-change-transform px-4">
+          <p class="font-script text-3xl sm:text-4xl md:text-5xl text-zinc-300 -mb-1 sm:-mb-2">Hi, I'm</p>
+          <h1 class="font-display text-5xl sm:text-7xl md:text-[5.25rem] uppercase tracking-tight text-white leading-[0.88]">
+            JANARTHANAN<br class="hidden lg:inline" />
+            <span class="lg:hidden"> </span>MOHAN<span class="text-blood-glow">.</span>
+          </h1>
+        </div>
+
+        <!-- Layer F (z-30): Editorial Hero Side Columns -->
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-30 h-full flex items-center pointer-events-none pt-14">
+          <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+
+            <!-- Left Column -->
+            <div class="lg:col-span-5 flex flex-col justify-center">
+              <div id="hero-name-target" class="h-28 sm:h-36 lg:h-44 w-full"></div>
+
+              <div id="hero-left-details" style="opacity: 0; transform: translateY(22px);" class="space-y-4 pointer-events-auto">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blood-deep/40 border border-blood-bright/50 max-w-full">
+                  <span class="w-1.5 h-1.5 rounded-full bg-blood-glow animate-pulse shrink-0"></span>
+                  <span class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.15em] text-blood-glow truncate">
+                    ALL-ROUNDER · AI · SYSTEMS · SECURITY · FULL-STACK
+                  </span>
+                </div>
+
+                <p class="text-sm sm:text-[15px] text-zinc-300/90 max-w-md leading-relaxed">
+                  B.Tech CSE engineer at SRMIST building from first principles—from custom PyTorch causal LLMs and event-driven quantitative trading platforms to local AI workspaces, geospatial discovery systems, and security-hardened backends.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <a href="https://docs.google.com/forms/d/e/1FAIpQLSdt95lgrwYOLEyCcYoNLYw3ygUqza60871XRVCZaO4oK5hIsg/viewform?usp=header"
+                     target="_blank" rel="noopener noreferrer"
+                     class="blood-cta px-5 py-2.5 rounded-lg text-white text-xs sm:text-sm font-semibold uppercase tracking-wider">
+                    Hire / Contact →
+                  </a>
+                  <a href="#projects"
+                     class="px-4 py-2.5 rounded-lg bg-card/90 hover:bg-hovercard border border-hairline hover:border-blood-bright/60 text-zinc-200 font-mono text-xs uppercase tracking-wider transition-all">
+                    Flagship Repos ↓
+                  </a>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-card/85 border border-hairline">
+                  <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  </span>
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-300">
+                    CHENNAI, INDIA · OPEN FOR INTERNSHIPS
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center Spacer for Portrait -->
+            <div class="hidden lg:block lg:col-span-4"></div>
+
+            <!-- Right Column: 3 Animated Stats -->
+            <div id="hero-right-details" style="opacity: 0; transform: translateY(22px);" class="lg:col-span-3 flex flex-row lg:flex-col justify-between lg:items-end gap-4 sm:gap-6 pointer-events-auto">
+              <div class="hidden lg:block text-right">
+                <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">01 / PROFILE METRICS</span>
+              </div>
+              <div class="lg:text-right">
+                <div class="font-display text-4xl sm:text-5xl text-blood-glow leading-none" data-stat-target="4" data-stat-pad="0" data-stat-suffix="+">4+</div>
+                <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-zinc-400 mt-1">Flagship Builds</div>
+              </div>
+              <div class="lg:text-right">
+                <div class="font-display text-4xl sm:text-5xl text-blood-glow leading-none" data-stat-target="3" data-stat-pad="0" data-stat-suffix="">3</div>
+                <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-zinc-400 mt-1">Club Domains</div>
+              </div>
+              <div class="lg:text-right">
+                <div class="font-display text-4xl sm:text-5xl text-blood-glow leading-none" data-stat-target="20" data-stat-pad="0" data-stat-suffix="+">20+</div>
+                <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-zinc-400 mt-1">Core Tools</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 5. SECTION 2: FLAGSHIP GITHUB PROJECTS                  -->
+    <!-- ======================================================= -->
+    <section id="projects" data-section="2" class="py-24 border-b border-hairline relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span data-build="projects" data-order="1" class="font-mono text-xs uppercase tracking-[0.22em] text-blood-glow block mb-2">
+              02 / Flagship GitHub Showcase
+            </span>
+            <h2 data-build="projects" data-order="2" class="font-display text-5xl sm:text-6xl uppercase tracking-tight text-white">
+              WORK THAT SOLVES<span class="text-blood-glow">.</span>
+            </h2>
+          </div>
+
+          <!-- Filter Tabs + Live Search -->
+          <div data-build="projects" data-order="3" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="relative flex flex-wrap items-center bg-card p-1 rounded-lg border border-hairline" id="project-tabs">
+              <div id="tab-underline" class="hidden sm:block absolute bottom-1 h-0.5 bg-blood-glow transition-all duration-300 rounded-full"></div>
+              <button data-filter="all" class="filter-tab relative z-10 px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider text-white transition-colors">ALL (4)</button>
+              <button data-filter="ai" class="filter-tab relative z-10 px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider text-zinc-400 hover:text-white transition-colors">AI &amp; LLMS (2)</button>
+              <button data-filter="systems" class="filter-tab relative z-10 px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider text-zinc-400 hover:text-white transition-colors">SYSTEMS &amp; QUANT (1)</button>
+              <button data-filter="web" class="filter-tab relative z-10 px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider text-zinc-400 hover:text-white transition-colors">GEO &amp; WEB (1)</button>
+            </div>
+            <div class="relative">
+              <input id="project-search" type="text" placeholder="Search repos..."
+                     class="w-full sm:w-44 bg-card border border-hairline rounded-lg pl-8 pr-3 py-2 text-xs font-mono text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-blood-glow transition-colors" />
+              <svg class="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Grid (2x2 for 4, 2-col for 2, Full-Width Split for 1) -->
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 transition-all duration-300"></div>
+        <div id="projects-empty" class="hidden py-14 text-center font-mono text-sm text-zinc-500">
+          No flagship repositories match that filter.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 6. SECTION 3: EXPANDED CORE TECH STACK (20 TOOLS)       -->
+    <!-- ======================================================= -->
+    <section id="stack" data-section="3" class="py-18 py-20 bg-card/65 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8">
+          <span data-build="stack" data-order="1" class="font-mono text-xs uppercase tracking-[0.22em] text-blood-glow">
+            03 / Core Tech Stack &amp; Arsenal
+          </span>
+          <span data-build="stack" data-order="2" class="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+            20 PRODUCTION TOOLS &amp; SYSTEMS
+          </span>
+        </div>
+
+        <div id="stack-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 7. SECTION 4: WIREFRAME-TO-UI SLIDER (SYNAPSE QUANT)    -->
+    <!-- ======================================================= -->
+    <section id="craft" data-section="4" class="py-24 border-b border-hairline relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-5 space-y-5">
+            <span data-build="craft" data-order="1" class="font-mono text-xs uppercase tracking-[0.22em] text-blood-glow block">
+              04 / Engineering Craft
+            </span>
+            <h2 data-build="craft" data-order="2" class="font-display text-6xl sm:text-7xl uppercase leading-[0.88] tracking-tight">
+              <span class="text-white block">FROM DRAFT</span>
+              <span class="text-blood-glow block">TO LIVE.</span>
+            </h2>
+            <p data-build="craft" data-order="3" class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+              Every system starts as a strict architectural schematic—mapping event queues, Black-Scholes pricing workers, Redis streams, and local Ollama reasoning pipelines before hardening into a low-latency dark-terminal interface built for real operational load.
+            </p>
+            <div data-build="craft" data-order="4" class="inline-flex items-center gap-3 px-3.5 py-2 rounded-lg bg-card border border-hairline font-mono text-[11px] text-zinc-400">
+              <span class="text-blood-glow">←</span>
+              <span>Drag handle or use arrow keys</span>
+              <span class="text-blood-glow">→</span>
+            </div>
+          </div>
+
+          <!-- Interactive SYNAPSE Quant Terminal Comparison Stage -->
+          <div data-build="craft" data-order="5" class="lg:col-span-7">
+            <div id="compare-stage" tabindex="0" role="slider" aria-label="SYNAPSE Blueprint to Production Comparison" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"
+                 class="relative w-full aspect-[16/10] rounded-xl border border-hairline overflow-hidden select-none cursor-ew-resize shadow-2xl focus:outline-none focus:ring-2 focus:ring-blood-glow">
+
+              <!-- BOTTOM LAYER: Finished Metal Blood SYNAPSE // QUANT TERMINAL -->
+              <div class="absolute inset-0 bg-[#060609] p-4 sm:p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between border-b border-hairline pb-2.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blood-glow animate-pulse"></span>
+                    <span class="font-mono text-[10px] sm:text-[11px] font-semibold text-zinc-100">SYNAPSE // QUANT TERMINAL</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[9px]">REDIS STREAM · 4.2ms</span>
+                    <span class="px-2 py-0.5 rounded bg-blood-bright text-white font-mono text-[9px] font-semibold">OLLAMA LIVE</span>
+                  </div>
+                </div>
+
+                <!-- Middle: Volatility Curve + Black-Scholes Greeks -->
+                <div class="grid grid-cols-12 gap-3 my-3 flex-1 min-h-0">
+                  <!-- Volatility Curve & Payoff -->
+                  <div class="col-span-7 metal-card rounded-lg p-3 flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex justify-between items-center">
+                      <span class="font-mono text-[9px] text-zinc-400 uppercase">Implied Volatility Surface</span>
+                      <span class="font-mono text-[9px] text-blood-glow">IV 24.8% ▲</span>
+                    </div>
+                    <svg class="w-full flex-1 my-1.5" viewBox="0 0 220 82" fill="none">
+                      <defs>
+                        <linearGradient id="synGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#DC2626" stop-opacity="0.45"/>
+                          <stop offset="100%" stop-color="#DC2626" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M4 66 Q42 58 76 34 T144 42 T216 14 L216 80 L4 80 Z" fill="url(#synGrad)"/>
+                      <path d="M4 66 Q42 58 76 34 T144 42 T216 14" stroke="#EF4444" stroke-width="2" fill="none"/>
+                      <circle cx="144" cy="42" r="3.5" fill="#EF4444"/>
+                      <circle cx="216" cy="14" r="3.5" fill="#FFFFFF"/>
+                    </svg>
+                    <div class="flex justify-between font-mono text-[8px] text-zinc-500">
+                      <span>BLACK-SCHOLES ENGINE</span>
+                      <span class="text-zinc-300">WORKERS: 8/8 ONLINE</span>
+                    </div>
+                  </div>
+
+                  <!-- Greeks + Ollama Reasoning -->
+                  <div class="col-span-5 flex flex-col gap-2.5">
+                    <div class="metal-card rounded-lg p-2.5">
+                      <div class="font-mono text-[8px] text-zinc-500 uppercase mb-1.5">Live Greeks Matrix</div>
+                      <div class="grid grid-cols-2 gap-1.5 font-mono text-[9px]">
+                        <div class="bg-obsidian px-2 py-1 rounded border border-hairline flex justify-between"><span class="text-zinc-500">Δ</span><span class="text-emerald-400">0.642</span></div>
+                        <div class="bg-obsidian px-2 py-1 rounded border border-hairline flex justify-between"><span class="text-zinc-500">Γ</span><span class="text-zinc-200">0.031</span></div>
+                        <div class="bg-obsidian px-2 py-1 rounded border border-hairline flex justify-between"><span class="text-zinc-500">Θ</span><span class="text-blood-glow">-0.048</span></div>
+                        <div class="bg-obsidian px-2 py-1 rounded border border-hairline flex justify-between"><span class="text-zinc-500">ν</span><span class="text-zinc-200">0.184</span></div>
+                      </div>
+                    </div>
+                    <div class="metal-card rounded-lg p-2.5 flex-1 font-mono text-[8px] flex flex-col justify-between">
+                      <span class="text-blood-glow uppercase">LLM Reasoning Feed</span>
+                      <p class="text-zinc-300 leading-relaxed mt-1">
+                        Skew tightening at 22,500 CE. Gamma exposure favors defined-risk iron condor.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between border-t border-hairline pt-2 font-mono text-[8px] sm:text-[9px] text-zinc-500">
+                  <span>PYTHON · FASTAPI · REDIS · POSTGRESQL</span>
+                  <span class="text-emerald-400">EVENT BUS NOMINAL ●</span>
+                </div>
+              </div>
+
+              <!-- TOP LAYER: Raw Cyan Blueprint Wireframe -->
+              <div id="compare-wireframe" class="absolute inset-0 bg-obsidian p-4 sm:p-5 flex flex-col justify-between" style="clip-path: inset(0 50% 0 0);">
+                <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: linear-gradient(to right, #38BDF8 1px, transparent 1px), linear-gradient(to bottom, #38BDF8 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+                <div class="relative flex items-center justify-between border border-dashed border-figma/60 p-2 bg-figma/5">
+                  <span class="font-mono text-[9px] text-figma">&lt;SynapseHeader stream="redis://bus" /&gt;</span>
+                  <span class="font-mono text-[9px] text-figma border border-figma/50 px-1.5 py-0.5">[Ollama_Worker]</span>
+                </div>
+
+                <div class="relative grid grid-cols-12 gap-3 my-3 flex-1 min-h-0">
+                  <div class="col-span-7 border border-figma/60 bg-figma/5 p-3 flex flex-col justify-between">
+                    <span class="font-mono text-[9px] text-figma">&lt;VolatilitySurfaceCanvas /&gt;</span>
+                    <div class="flex-1 my-2 border border-dashed border-figma/50 flex items-center justify-center">
+                      <span class="font-mono text-[8px] text-figma/80">[Black-Scholes Curve Mesh]</span>
+                    </div>
+                    <span class="font-mono text-[8px] text-figma/70">workers=8 · latency&lt;5ms</span>
+                  </div>
+                  <div class="col-span-5 flex flex-col gap-2.5">
+                    <div class="border border-figma/60 bg-figma/5 p-2.5">
+                      <span class="font-mono text-[8px] text-figma block">&lt;GreeksGrid metrics={4} /&gt;</span>
+                      <div class="grid grid-cols-2 gap-1.5 mt-2">
+                        <div class="h-4 border border-dashed border-figma/40"></div>
+                        <div class="h-4 border border-dashed border-figma/40"></div>
+                      </div>
+                    </div>
+                    <div class="border border-figma/60 bg-figma/5 p-2.5 flex-1 flex flex-col justify-between">
+                      <span class="font-mono text-[8px] text-figma">&lt;LLMReasoningFeed /&gt;</span>
+                      <div class="space-y-1.5">
+                        <div class="h-2 border border-dashed border-figma/40 w-full"></div>
+                        <div class="h-2 border border-dashed border-figma/40 w-5/6"></div>
+                        <div class="h-2 border border-dashed border-figma/40 w-3/4"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="relative border border-dashed border-figma/50 px-2 py-1 font-mono text-[8px] text-figma/80 flex justify-between">
+                  <span>bus: market_tick -&gt; bs_pricer -&gt; ollama</span>
+                  <span>0x00A8</span>
+                </div>
+              </div>
+
+              <!-- Draggable Divider Handle -->
+              <div id="compare-handle" class="absolute top-0 bottom-0 w-0.5 bg-blood-glow shadow-[0_0_16px_rgba(239,68,68,0.85)] pointer-events-none" style="left: 50%;">
+                <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gradient-to-br from-blood-glow to-blood-deep border-2 border-white/80 shadow-[0_0_22px_rgba(220,38,38,0.8)] flex items-center justify-center text-white text-xs font-bold">
+                  ↔
+                </div>
+              </div>
+
+              <div class="absolute bottom-2.5 left-3 font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded bg-obsidian/85 border border-figma/40 text-figma pointer-events-none">
+                Blueprint
+              </div>
+              <div class="absolute bottom-2.5 right-3 font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded bg-obsidian/85 border border-blood-bright/50 text-blood-glow pointer-events-none">
+                SYNAPSE Live
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 8. SECTION 5: ABOUT, MANIFESTO (IN MIDDLE!) & PROCESS   -->
+    <!-- ======================================================= -->
+    <section id="about" data-section="5" class="py-24 border-b border-hairline relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
+          <div class="lg:col-span-7">
+            <span data-build="about" data-order="1" class="font-mono text-xs uppercase tracking-[0.22em] text-blood-glow block mb-2">
+              05 / Philosophy &amp; Engineering Core
+            </span>
+            <h2 data-build="about" data-order="2" class="font-display text-5xl sm:text-6xl uppercase leading-[0.9] tracking-tight">
+              <span class="text-white block">MORE THAN CODE</span>
+              <span class="text-blood-glow block">SYSTEMS THAT WORK.</span>
+            </h2>
+          </div>
+          <div data-build="about" data-order="3" class="lg:col-span-5">
+            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+              I operate across the full engineering stack—combining first-principles machine learning, event-driven backend architecture, Linux security hardening, and high-craft product design to ship software that holds up under real scrutiny.
+            </p>
+          </div>
+        </div>
+
+        <!-- STRICT 3-COLUMN BENTO GRID: Left (Background) | MIDDLE (Crimson Quote) | Right (Process) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Column 1 (Left): Background & Capabilities -->
+          <div data-build="about" data-order="4" class="metal-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+            <div class="space-y-4">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-blood-glow">Education</span>
+                <h3 class="text-sm sm:text-base font-semibold text-white mt-1">B.Tech Computer Science &amp; Engineering</h3>
+                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
+                  SRMIST, Kattankulathur (2024–2028) — Focused on OS, DBMS, Computer Networks, DAA, and Security Risk Management.
+                </p>
+              </div>
+              <div class="border-t border-hairline pt-4">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-blood-glow">Core Focus Areas</span>
+                <ul class="text-xs text-zinc-300 mt-2 space-y-1.5">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blood-glow"></span>AI / LLM Engineering &amp; Local Inference</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blood-glow"></span>Quantitative &amp; Event-Driven Backends</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blood-glow"></span>Security &amp; Linux System Administration</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blood-glow"></span>Full-Stack Product &amp; UI/UX Design</li>
+                </ul>
+              </div>
+            </div>
+            <div class="border-t border-hairline pt-4">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500 block mb-2.5">Capabilities</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-hairline hover:border-blood-bright/60 font-mono text-[10px] text-zinc-300 transition-colors">PyTorch &amp; Transformers</span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-hairline hover:border-blood-bright/60 font-mono text-[10px] text-zinc-300 transition-colors">FastAPI &amp; Spring Boot</span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-hairline hover:border-blood-bright/60 font-mono text-[10px] text-zinc-300 transition-colors">Redis &amp; PostgreSQL</span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-hairline hover:border-blood-bright/60 font-mono text-[10px] text-zinc-300 transition-colors">RHEL / Kali / CTF</span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian border border-hairline hover:border-blood-bright/60 font-mono text-[10px] text-zinc-300 transition-colors">React &amp; TypeScript</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2 (MIDDLE): Metal Blood Crimson Manifesto Quote Card -->
+          <div data-build="about" data-order="5" class="metal-blood-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+            <div class="font-display text-8xl text-white/15 leading-none select-none -mb-4">“</div>
+            <blockquote class="text-2xl sm:text-[1.75rem] font-bold text-white leading-snug tracking-tight my-6 relative z-10">
+              I don't just make software work. I make it worth working.
+            </blockquote>
+            <div class="pt-5 border-t border-white/20 flex items-end justify-between relative z-10">
+              <div>
+                <div class="font-script text-3xl sm:text-4xl text-white leading-none">Janarthanan Mohan</div>
+                <div class="font-mono text-[9px] uppercase tracking-widest text-red-200/85 mt-2">CSE ENGINEER · BUILDER · CHENNAI</div>
+              </div>
+              <span class="font-mono text-[10px] text-red-200/65">JM // 26</span>
+            </div>
+          </div>
+
+          <!-- Column 3 (Right): Engineering Process 01-05 -->
+          <div data-build="about" data-order="6" class="metal-card rounded-2xl p-6">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500 block mb-5">Engineering Process</span>
+            <div class="relative pl-6 space-y-4 before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-blood-glow before:via-blood-bright before:to-blood-deep">
+              <div class="relative">
+                <span class="absolute -left-[22px] top-1 w-3 h-3 rounded-full bg-obsidian border-2 border-blood-glow"></span>
+                <div class="flex items-baseline gap-2"><span class="font-mono text-xs font-bold text-blood-glow">01</span><h4 class="text-sm font-semibold text-white">Architecture</h4></div>
+                <p class="text-xs text-zinc-400 mt-0.5 leading-relaxed">Map data boundaries, message queues, and storage schemas before writing a single line of implementation.</p>
+              </div>
+              <div class="relative">
+                <span class="absolute -left-[22px] top-1 w-3 h-3 rounded-full bg-obsidian border-2 border-blood-bright"></span>
+                <div class="flex items-baseline gap-2"><span class="font-mono text-xs font-bold text-blood-glow">02</span><h4 class="text-sm font-semibold text-white">First-Principles Build</h4></div>
+                <p class="text-xs text-zinc-400 mt-0.5 leading-relaxed">Build core engines directly—whether custom attention layers in PyTorch or modular FastAPI workers.</p>
+              </div>
+              <div class="relative">
+                <span class="absolute -left-[22px] top-1 w-3 h-3 rounded-full bg-obsidian border-2 border-blood-bright"></span>
+                <div class="flex items-baseline gap-2"><span class="font-mono text-xs font-bold text-blood-glow">03</span><h4 class="text-sm font-semibold text-white">Optimization</h4></div>
+                <p class="text-xs text-zinc-400 mt-0.5 leading-relaxed">Profile memory, VRAM budgets, and query latency so systems run fast on practical local hardware.</p>
+              </div>
+              <div class="relative">
+                <span class="absolute -left-[22px] top-1 w-3 h-3 rounded-full bg-obsidian border-2 border-blood-deep"></span>
+                <div class="flex items-baseline gap-2"><span class="font-mono text-xs font-bold text-blood-glow">04</span><h4 class="text-sm font-semibold text-white">Security &amp; Hardening</h4></div>
+                <p class="text-xs text-zinc-400 mt-0.5 leading-relaxed">Audit inputs, isolate local inference, and validate edge cases through structured testing and fuzzing.</p>
+              </div>
+              <div class="relative">
+                <span class="absolute -left-[22px] top-1 w-3 h-3 rounded-full bg-blood-glow"></span>
+                <div class="flex items-baseline gap-2"><span class="font-mono text-xs font-bold text-blood-glow">05</span><h4 class="text-sm font-semibold text-white">Production Ship</h4></div>
+                <p class="text-xs text-zinc-400 mt-0.5 leading-relaxed">Deliver clean documentation, responsive interfaces, and reliable deployments built for real users.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 9. SECTION 6: EXPERIENCE ACCORDION & PERSONAL LABS      -->
+    <!-- ======================================================= -->
+    <section id="experience" data-section="6" class="py-24 border-b border-hairline relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <span data-build="experience" data-order="1" class="font-mono text-xs uppercase tracking-[0.22em] text-blood-glow block mb-2">
+            06 / Track Record &amp; Leadership
+          </span>
+          <h2 data-build="experience" data-order="2" class="font-display text-5xl sm:text-6xl uppercase tracking-tight text-white">
+            EXPERIENCE &amp; PERSONAL LABS<span class="text-blood-glow">.</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Left Column (65%): 6-Row Interactive Accordion Timeline -->
+          <div class="lg:col-span-8 divide-y divide-hairline border-t border-b border-hairline">
+            <!-- Row 1 (Open by Default) -->
+            <div data-build="experience" data-order="3" class="accordion-item open">
+              <button type="button" class="accordion-trigger w-full py-5 px-4 text-left flex items-center justify-between gap-4 border-l-2 border-blood-glow transition-colors">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 flex-1 items-baseline">
+                  <span class="sm:col-span-3 font-mono text-xs font-semibold text-blood-glow">2024 – 2028</span>
+                  <span class="sm:col-span-5 text-sm sm:text-base font-semibold text-white">B.Tech Computer Science &amp; Engineering</span>
+                  <span class="sm:col-span-4 font-mono text-xs text-zinc-400 sm:text-right">SRMIST, Kattankulathur</span>
+                </div>
+                <span class="accordion-icon font-mono text-lg text-blood-glow transition-transform duration-300 rotate-45">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner px-4 pb-6 pl-6 border-l-2 border-blood-glow">
+                  <p class="text-sm text-zinc-400 leading-relaxed">
+                    Building a rigorous core engineering foundation across Operating Systems, DBMS, Computer Networks, Design &amp; Analysis of Algorithms, Computer Organization &amp; Architecture, Formal Language &amp; Automata, Security Risk Management &amp; Auditing, and Red Hat System Administration I (RH124), paired with hands-on CTF reverse engineering and self-hosted AI systems.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2 (Active) -->
+            <div data-build="experience" data-order="4" class="accordion-item">
+              <button type="button" class="accordion-trigger w-full py-5 px-4 text-left flex items-center justify-between gap-4 border-l-2 border-transparent hover:border-hairline transition-colors">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 flex-1 items-baseline">
+                  <span class="sm:col-span-3 font-mono text-xs font-semibold text-zinc-400">2025 – PRESENT</span>
+                  <span class="sm:col-span-5 text-sm sm:text-base font-semibold text-white">Deputy Head of Creatives <span class="font-mono text-[10px] text-emerald-400 ml-1">(Active)</span></span>
+                  <span class="sm:col-span-4 font-mono text-xs text-zinc-400 sm:text-right">ISC, SRMIST</span>
+                </div>
+                <span class="accordion-icon font-mono text-lg text-zinc-500 transition-transform duration-300">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner px-4 pb-6 pl-6 border-l-2 border-blood-glow">
+                  <p class="text-sm text-zinc-400 leading-relaxed">
+                    Leading creative direction, brand identity systems, event visuals, and recruitment campaigns for the International Student Chapter while conducting design reviews and coordinating creative deliverables across student teams.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 3 (Active — 3 Domains) -->
+            <div data-build="experience" data-order="5" class="accordion-item">
+              <button type="button" class="accordion-trigger w-full py-5 px-4 text-left flex items-center justify-between gap-4 border-l-2 border-transparent hover:border-hairline transition-colors">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 flex-1 items-baseline">
+                  <span class="sm:col-span-3 font-mono text-xs font-semibold text-zinc-400">2025 – PRESENT</span>
+                  <span class="sm:col-span-5 text-sm sm:text-base font-semibold text-white">Lead — Coding, Corporate &amp; Creatives <span class="font-mono text-[10px] text-emerald-400 ml-1">(Active)</span></span>
+                  <span class="sm:col-span-4 font-mono text-xs text-zinc-400 sm:text-right">TEAM 1.618, SRMIST</span>
+                </div>
+                <span class="accordion-icon font-mono text-lg text-zinc-500 transition-transform duration-300">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner px-4 pb-6 pl-6 border-l-2 border-blood-glow">
+                  <p class="text-sm text-zinc-400 leading-relaxed">
+                    Serving across three core domains simultaneously: building technical and coding tooling for the club, driving corporate outreach and sponsorship communications, and directing the team's visual branding, apparel mockups, and promotional design systems.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 4 (Hackathon) -->
+            <div data-build="experience" data-order="6" class="accordion-item">
+              <button type="button" class="accordion-trigger w-full py-5 px-4 text-left flex items-center justify-between gap-4 border-l-2 border-transparent hover:border-hairline transition-colors">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 flex-1 items-baseline">
+                  <span class="sm:col-span-3 font-mono text-xs font-semibold text-zinc-400">SEP 2026</span>
+                  <span class="sm:col-span-5 text-sm sm:text-base font-semibold text-white">Team Lead (Team GD) — GeoImpathon 1.0</span>
+                  <span class="sm:col-span-4 font-mono text-xs text-zinc-400 sm:text-right">SRMIST Hackathon</span>
+                </div>
+                <span class="accordion-icon font-mono text-lg text-zinc-500 transition-transform duration-300">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner px-4 pb-6 pl-6 border-l-2 border-blood-glow">
+                  <p class="text-sm text-zinc-400 leading-relaxed">
+                    Led Team GD through a high-intensity geospatial computing hackathon to architect, develop, and ship GeoDiscover—an interactive Urban Green Space Mapping and location-first community exploration web application.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 5 (Past) -->
+            <div data-build="experience" data-order="7" class="accordion-item">
+              <button type="button" class="accordion-trigger w-full py-5 px-4 text-left flex items-center justify-between gap-4 border-l-2 border-transparent hover:border-hairline transition-colors">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 flex-1 items-baseline">
+                  <span class="sm:col-span-3 font-mono text-xs font-semibold text-zinc-500">2025 – 2026</span>
+                  <span class="sm:col-span-5 text-sm sm:text-base font-semibold text-white">Operations &amp; Publicity <span class="font-mono text-[10px] text-zinc-500 ml-1">(Past)</span></span>
+                  <span class="sm:col-span-4 font-mono text-xs text-zinc-400 sm:text-right">DSA, SRMIST</span>
+                </div>
+                <span class="accordion-icon font-mono text-lg text-zinc-500 transition-transform duration-300">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner px-4 pb-6 pl-6 border-l-2 border-blood-glow">
+                  <p class="text-sm text-zinc-400 leading-relaxed">
+                    Previously contributed to campus-wide event operations, logistics planning, publicity rollouts, and cross-functional student coordination across major university initiatives for the Directorate of Student Affairs.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 6 (Past) -->
+            <div data-build="experience" data-order="8" class="accordion-item">
+              <button type="button" class="accordion-trigger w-full py-5 px-4 text-left flex items-center justify-between gap-4 border-l-2 border-transparent hover:border-hairline transition-colors">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 flex-1 items-baseline">
+                  <span class="sm:col-span-3 font-mono text-xs font-semibold text-zinc-500">2025 – 2026</span>
+                  <span class="sm:col-span-5 text-sm sm:text-base font-semibold text-white">Design &amp; Former Member <span class="font-mono text-[10px] text-zinc-500 ml-1">(Past)</span></span>
+                  <span class="sm:col-span-4 font-mono text-xs text-zinc-400 sm:text-right">SRM Self Defence Club</span>
+                </div>
+                <span class="accordion-icon font-mono text-lg text-zinc-500 transition-transform duration-300">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner px-4 pb-6 pl-6 border-l-2 border-blood-glow">
+                  <p class="text-sm text-zinc-400 leading-relaxed">
+                    Designed recruitment posters, team apparel mockups, and promotional media while actively training in mixed martial arts and endurance conditioning.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column (35%): PERSONAL LABS & PAST BUILDS -->
+          <div data-build="experience" data-order="9" class="lg:col-span-4 metal-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="font-display text-3xl uppercase leading-none mb-5">
+                <span class="text-white block">PERSONAL LABS &amp;</span>
+                <span class="text-blood-glow block">PAST BUILDS.</span>
+              </div>
+
+              <div class="space-y-3">
+                <div class="p-3.5 rounded-xl bg-obsidian/85 border border-hairline hover:border-blood-bright/50 transition-colors">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs sm:text-sm font-semibold text-white">IVM (Image Verification Module)</span>
+                    <span class="font-mono text-[8px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 shrink-0">R&amp;D / PERSONAL</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                    Local Windows forensic AI pipeline combining ExifTool metadata extraction, Error Level Analysis (ELA), and Qwen3-VL via Ollama to detect manipulated or AI-generated imagery.
+                  </p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-obsidian/85 border border-hairline hover:border-blood-bright/50 transition-colors">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs sm:text-sm font-semibold text-white">MicroFuzzer</span>
+                    <span class="font-mono text-[8px] px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 shrink-0">PAST BUILD</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                    Java Spring Boot and H2 database desktop utility built to automate syntax error detection, fuzz edge cases, and suggest structured code fixes.
+                  </p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-obsidian/85 border border-hairline hover:border-blood-bright/50 transition-colors">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs sm:text-sm font-semibold text-white">UrbanWild / NaturePin</span>
+                    <span class="font-mono text-[8px] px-1.5 py-0.5 rounded bg-blood-deep/50 text-blood-glow shrink-0">PROTOTYPE</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                    Location-based wildlife and nature sighting mobile application architected with Java, MapLibre, Room DB, PostgreSQL, and Supabase.
+                  </p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-obsidian/85 border border-hairline hover:border-blood-bright/50 transition-colors">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs sm:text-sm font-semibold text-white">Trace-Ability</span>
+                    <span class="font-mono text-[8px] px-1.5 py-0.5 rounded bg-figma/15 text-figma shrink-0">DBMS ARCH</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                    Supply-chain carbon cost tracking database architecture leveraging PostgreSQL recursive CTEs and JSONB hierarchies.
+                  </p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-obsidian/85 border border-hairline hover:border-blood-bright/50 transition-colors">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs sm:text-sm font-semibold text-white">Tea Shop POS</span>
+                    <span class="font-mono text-[8px] px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 shrink-0">PAST BUILD</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                    Cross-platform Flutter &amp; Dart point-of-sale counter application engineered for fast local order billing and daily tallying.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 10. SECTION 7: CONTACT & FOOTER                         -->
+    <!-- ======================================================= -->
+    <section id="contact" data-section="7" class="pt-24 pb-28 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-16">
+          <!-- Col 1: CTA -->
+          <div class="lg:col-span-4 space-y-5">
+            <span data-build="contact" data-order="1" class="font-mono text-xs uppercase tracking-[0.22em] text-blood-glow block">
+              07 / Initiate Contact
+            </span>
+            <h2 data-build="contact" data-order="2" class="font-display text-5xl sm:text-6xl uppercase leading-[0.9] tracking-tight text-white">
+              TELL ME WHAT YOU'RE BUILDING<span class="text-blood-glow">.</span>
+            </h2>
+            <p data-build="contact" data-order="3" class="text-sm text-zinc-400 max-w-sm leading-relaxed">
+              Open for Software Engineering, AI/ML, Quantitative Systems, and Full-Stack Internships. Comfortable owning features end-to-end—from architecture and backend pipelines to polished interfaces.
+            </p>
+            <div data-build="contact" data-order="4" class="pt-2">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdt95lgrwYOLEyCcYoNLYw3ygUqza60871XRVCZaO4oK5hIsg/viewform?usp=header"
+                 target="_blank" rel="noopener noreferrer"
+                 class="blood-cta inline-flex items-center gap-3 px-6 py-3 rounded-xl text-white font-mono text-xs uppercase tracking-wider">
+                <span>Open Inquiry Form</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Col 2: Interactive Contact Rows -->
+          <div data-build="contact" data-order="5" class="lg:col-span-5 space-y-2.5">
+            <!-- Email -->
+            <div class="w-full p-3 rounded-xl metal-card hover:border-blood-bright/60 flex items-center justify-between gap-2 transition-all">
+              <button type="button" onclick="copyEmail()" class="flex items-center gap-3 text-left flex-1 min-w-0 group">
+                <span class="w-9 h-9 rounded-full bg-blood-deep/55 border border-blood-bright/45 flex items-center justify-center text-blood-glow text-xs font-mono shrink-0">@</span>
+                <div class="min-w-0">
+                  <div class="font-mono text-[9px] uppercase text-zinc-500">Email · Click to Copy</div>
+                  <div class="text-xs sm:text-sm font-medium text-zinc-200 group-hover:text-white truncate">janarthanansrmktr@gmail.com</div>
+                </div>
+              </button>
+              <a href="mailto:janarthanansrmktr@gmail.com"
+                 class="px-2.5 py-1.5 rounded-lg bg-obsidian border border-hairline hover:border-blood-glow font-mono text-[10px] text-zinc-300 hover:text-white shrink-0 transition-colors">
+                Mail ↗
+              </a>
+            </div>
+
+            <!-- GitHub -->
+            <a href="https://github.com/novrhyp-jana" target="_blank" rel="noopener noreferrer"
+               class="w-full p-3 rounded-xl metal-card hover:border-blood-bright/60 flex items-center justify-between transition-all group">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-blood-deep/55 border border-blood-bright/45 flex items-center justify-center text-blood-glow text-xs font-mono shrink-0">GH</span>
+                <div>
+                  <div class="font-mono text-[9px] uppercase text-zinc-500">GitHub</div>
+                  <div class="text-xs sm:text-sm font-medium text-zinc-200 group-hover:text-white">github.com/novrhyp-jana</div>
+                </div>
+              </div>
+              <span class="text-zinc-500 group-hover:text-blood-glow transition-colors">↗</span>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/janarthananm24032006/" target="_blank" rel="noopener noreferrer"
+               class="w-full p-3 rounded-xl metal-card hover:border-blood-bright/60 flex items-center justify-between transition-all group">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-blood-deep/55 border border-blood-bright/45 flex items-center justify-center text-blood-glow text-xs font-mono shrink-0">IN</span>
+                <div>
+                  <div class="font-mono text-[9px] uppercase text-zinc-500">LinkedIn</div>
+                  <div class="text-xs sm:text-sm font-medium text-zinc-200 group-hover:text-white">linkedin.com/in/janarthananm24032006</div>
+                </div>
+              </div>
+              <span class="text-zinc-500 group-hover:text-blood-glow transition-colors">↗</span>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/novrhypsdc" target="_blank" rel="noopener noreferrer"
+               class="w-full p-3 rounded-xl metal-card hover:border-blood-bright/60 flex items-center justify-between transition-all group">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-blood-deep/55 border border-blood-bright/45 flex items-center justify-center text-blood-glow text-xs font-mono shrink-0">IG</span>
+                <div>
+                  <div class="font-mono text-[9px] uppercase text-zinc-500">Instagram</div>
+                  <div class="text-xs sm:text-sm font-medium text-zinc-200 group-hover:text-white">@novrhypsdc</div>
+                </div>
+              </div>
+              <span class="text-zinc-500 group-hover:text-blood-glow transition-colors">↗</span>
+            </a>
+
+            <!-- Phone -->
+            <a href="tel:+917708386699"
+               class="w-full p-3 rounded-xl metal-card hover:border-blood-bright/60 flex items-center justify-between transition-all group">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-blood-deep/55 border border-blood-bright/45 flex items-center justify-center text-blood-glow text-xs font-mono shrink-0">PH</span>
+                <div>
+                  <div class="font-mono text-[9px] uppercase text-zinc-500">Phone</div>
+                  <div class="text-xs sm:text-sm font-medium text-zinc-200 group-hover:text-white">+91 77083 86699</div>
+                </div>
+              </div>
+              <span class="text-zinc-500 group-hover:text-blood-glow transition-colors">↗</span>
+            </a>
+          </div>
+
+          <!-- Col 3: BUILT LIVE Architecture Card (NO Replay Button) -->
+          <div data-build="contact" data-order="6" class="lg:col-span-3 metal-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-blood-glow animate-pulse"></span>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-blood-glow">12-Agent Engine</span>
+              </div>
+              <h3 class="font-display text-3xl uppercase text-white leading-none">BUILT LIVE.</h3>
+              <p class="text-xs text-zinc-400 mt-3 leading-relaxed">
+                This portfolio is assembled in real time by a 12-agent scroll-gated wireframe swarm and a 3,200-particle portrait engine. Scroll back up at any time to watch any section rebuild fresh.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between font-mono text-[10px] text-zinc-500">
+              <span>60FPS · ZERO DEPS</span>
+              <span class="text-emerald-400">● ONLINE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal Footer (NO Replay Button) -->
+        <footer class="pt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-zinc-500">
+          <div class="text-zinc-200 font-semibold">JANARTHANAN MOHAN</div>
+          <div class="text-center">© 2026 · Built with Autonomous Cursor Engine</div>
+          <a href="#hero" class="hover:text-blood-glow transition-colors">Back to Top ↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- FLOATING BOTTOM HUD DOCK (With Load Photo, NO Replay)     -->
+  <!-- ========================================================= -->
+  <div id="hud-dock" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[96vw]">
+    <div class="px-3.5 py-2 rounded-full bg-card/90 backdrop-blur-md border border-hairline shadow-[0_12px_40px_rgba(0,0,0,0.92)] flex items-center gap-2.5 sm:gap-3.5">
+      <!-- 7 Clickable Section Progress Dots -->
+      <div class="flex items-center gap-1.5">
+        <button data-goto="hero" title="Hero" class="hud-dot w-2 h-2 rounded-full bg-zinc-700 hover:scale-125 transition-all"></button>
+        <button data-goto="projects" title="Projects" class="hud-dot w-2 h-2 rounded-full bg-zinc-700 hover:scale-125 transition-all"></button>
+        <button data-goto="stack" title="Tech Stack" class="hud-dot w-2 h-2 rounded-full bg-zinc-700 hover:scale-125 transition-all"></button>
+        <button data-goto="craft" title="SYNAPSE Craft" class="hud-dot w-2 h-2 rounded-full bg-zinc-700 hover:scale-125 transition-all"></button>
+        <button data-goto="about" title="About & Quote" class="hud-dot w-2 h-2 rounded-full bg-zinc-700 hover:scale-125 transition-all"></button>
+        <button data-goto="experience" title="Experience" class="hud-dot w-2 h-2 rounded-full bg-zinc-700 hover:scale-125 transition-all"></button>
+        <button data-goto="contact" title="Contact" class="hud-dot w-2 h-2 rounded-full bg-zinc-700 hover:scale-125 transition-all"></button>
+      </div>
+
+      <!-- Status Readout -->
+      <div id="hud-status" class="hidden md:block font-mono text-[10px] text-zinc-400 border-l border-hairline pl-3 whitespace-nowrap">
+        12 agents · 0/7 built
+      </div>
+
+      <!-- Controls: Pause/Play, Instant, Load Photo -->
+      <div class="flex items-center gap-1.5 border-l border-hairline pl-2.5">
+        <button id="hud-pause-btn" class="px-2.5 py-1 rounded-full bg-obsidian hover:bg-hovercard border border-hairline font-mono text-[10px] text-zinc-300 transition-colors">
+          Pause
+        </button>
+        <button id="hud-instant-btn" class="px-2.5 py-1 rounded-full bg-blood-deep/65 hover:bg-blood-bright border border-blood-bright/50 font-mono text-[10px] text-white transition-colors">
+          Instant
+        </button>
+        <button id="hud-photo-btn" title="Upload janaaa.png to preview live particles" class="px-2.5 py-1 rounded-full bg-obsidian hover:bg-hovercard border border-hairline hover:border-blood-glow font-mono text-[10px] text-zinc-200 transition-colors whitespace-nowrap">
+          Load Photo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PROJECT DETAIL MODAL                                      -->
+  <!-- ========================================================= -->
+  <div id="project-modal" class="fixed inset-0 z-[65] bg-obsidian/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="metal-card rounded-2xl max-w-xl w-full p-6 relative shadow-2xl border border-blood-bright/45">
+      <button id="modal-close" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-obsidian border border-hairline text-zinc-400 hover:text-white flex items-center justify-center">✕</button>
+      <div class="flex items-center gap-3">
+        <div id="modal-index" class="font-display text-4xl text-blood-glow leading-none">01</div>
+        <span id="modal-status" class="font-mono text-[10px] px-2 py-0.5 rounded uppercase"></span>
+      </div>
+      <h3 id="modal-title" class="text-2xl font-bold text-white mt-2">Project Title</h3>
+      <span id="modal-cat" class="inline-block font-mono text-[10px] uppercase tracking-widest text-blood-glow mt-1">Category</span>
+      <p id="modal-desc" class="text-sm text-zinc-300 mt-4 leading-relaxed"></p>
+      <ul id="modal-highlights" class="mt-4 space-y-1.5 text-xs text-zinc-400"></ul>
+      <div id="modal-tags" class="flex flex-wrap gap-2 mt-5"></div>
+      <div class="mt-6 pt-5 border-t border-hairline flex items-center gap-3">
+        <a id="modal-github-link" href="https://github.com/novrhyp-jana" target="_blank" rel="noopener noreferrer"
+           class="blood-cta flex-1 py-2.5 rounded-lg text-white font-mono text-xs uppercase tracking-wider text-center">
+          View Repository on GitHub ↗
+        </a>
+        <button id="modal-close-btn" class="px-5 py-2.5 rounded-lg bg-obsidian hover:bg-hovercard border border-hairline text-zinc-300 font-mono text-xs uppercase tracking-wider transition-colors">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: PARTICLE PORTRAIT, FILTER EXPANSION & SWARM   -->
+  <!-- ========================================================= -->
+  <script>
+    /* ---------------------------------------------------------
+     * 0. UTILITIES (Toast, Clipboard & Math Helpers)
+     * --------------------------------------------------------- */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-2.5 rounded-lg bg-card/95 border border-blood-bright/60 text-xs font-mono text-zinc-100 shadow-2xl flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-2';
+      toast.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-blood-glow"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function copyEmail() {
+      const email = 'janarthanansrmktr@gmail.com';
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${email} to clipboard`);
+      } catch {
+        showToast(`Email: ${email}`);
+      }
+      document.body.removeChild(ta);
+    }
+
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const smoothstep = (edge0, edge1, x) => {
+      const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+      return t * t * (3 - 2 * t);
+    };
+
+    /* ---------------------------------------------------------
+     * 1. SCROLL-SCRUBBED PARTICLE-TO-CRISP-PORTRAIT ENGINE (3,200+ pts)
+     *    Auto Dark-BG Cutout Removal + Transparent PNG Support + Figma Frame
+     * --------------------------------------------------------- */
+    const STORAGE_KEY = 'jm_portrait_dataurl';
+
+    class ParticleHeroController {
+      constructor() {
+        this.section = document.getElementById('hero');
+        this.canvas = document.getElementById('particle-canvas');
+        this.ctx = this.canvas.getContext('2d');
+
+        this.navbar = document.getElementById('top-navbar');
+        this.nameGlider = document.getElementById('hero-name-glider');
+        this.nameTarget = document.getElementById('hero-name-target');
+        this.portfolioBg = document.getElementById('hero-portfolio-bg');
+        this.rimGlow = document.getElementById('hero-rim-glow');
+        this.portraitWrap = document.getElementById('hero-portrait-wrap');
+        this.portraitImg = document.getElementById('hero-portrait-img');
+        this.figmaFrame = document.getElementById('hero-figma-frame');
+        this.figmaDimTop = document.getElementById('hero-figma-dim-top');
+        this.figmaDimBottom = document.getElementById('hero-figma-dim-bottom');
+        this.scrollCue = document.getElementById('hero-scroll-cue');
+        this.bottomFade = document.getElementById('hero-bottom-fade');
+        this.leftDetails = document.getElementById('hero-left-details');
+        this.rightDetails = document.getElementById('hero-right-details');
+
+        this.particles = [];
+        this.targetProgress = 0;
+        this.smoothProgress = 0;
+        this.width = window.innerWidth;
+        this.height = window.innerHeight;
+        this.statsAnimated = false;
+        this.activeImageSrc = null;
+        this.portraitBounds = { x: 0, y: 0, w: 460, h: 580 };
+        this.figmaFrameActive = false;
+
+        this.initPhotoUploader();
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        window.addEventListener('scroll', () => this.onScroll(), { passive: true });
+        this.onScroll();
+      }
+
+      initPhotoUploader() {
+        const fileInput = document.getElementById('portrait-file-input');
+        const photoBtn = document.getElementById('hud-photo-btn');
+
+        photoBtn.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const dataUrl = ev.target.result;
+            try { localStorage.setItem(STORAGE_KEY, dataUrl); } catch { /* ignore quota */ }
+            this.loadPortraitFromSrc(dataUrl, true);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.width = window.innerWidth;
+        this.height = window.innerHeight;
+        this.canvas.width = this.width * dpr;
+        this.canvas.height = this.height * dpr;
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const saved = (() => { try { return localStorage.getItem(STORAGE_KEY); } catch { return null; } })();
+        this.loadPortraitFromSrc(this.activeImageSrc || saved || './janaaa.png', false);
+      }
+
+      // High-contrast monochrome editorial portrait cutout fallback (rendered crisp, not just dots)
+      drawCrispEditorialFallback(octx, w, h) {
+        octx.clearRect(0, 0, w, h);
+
+        // Tailored dark charcoal blazer shoulders & torso
+        const suitGrad = octx.createLinearGradient(w * 0.12, h * 0.45, w * 0.88, h);
+        suitGrad.addColorStop(0, '#B91C1C');
+        suitGrad.addColorStop(0.11, '#27272A');
+        suitGrad.addColorStop(0.46, '#121215');
+        suitGrad.addColorStop(0.86, '#27272A');
+        suitGrad.addColorStop(1, '#DC2626');
+        octx.fillStyle = suitGrad;
+        octx.beginPath();
+        octx.moveTo(w * 0.08, h);
+        octx.quadraticCurveTo(w * 0.12, h * 0.54, w * 0.35, h * 0.46);
+        octx.lineTo(w * 0.65, h * 0.46);
+        octx.quadraticCurveTo(w * 0.88, h * 0.54, w * 0.92, h);
+        octx.closePath();
+        octx.fill();
+
+        // Crisp open-collar white shirt V
+        const shirtGrad = octx.createLinearGradient(w * 0.5, h * 0.46, w * 0.5, h * 0.92);
+        shirtGrad.addColorStop(0, '#F4F4F5');
+        shirtGrad.addColorStop(0.75, '#A1A1AA');
+        shirtGrad.addColorStop(1, '#27272A');
+        octx.fillStyle = shirtGrad;
+        octx.beginPath();
+        octx.moveTo(w * 0.41, h * 0.46);
+        octx.lineTo(w * 0.5, h * 0.86);
+        octx.lineTo(w * 0.59, h * 0.46);
+        octx.closePath();
+        octx.fill();
+
+        // Subtle crimson rim lighting on shoulders & lapels
+        octx.strokeStyle = 'rgba(239, 68, 68, 0.72)';
+        octx.lineWidth = w * 0.014;
+        octx.beginPath();
+        octx.moveTo(w * 0.65, h * 0.47);
+        octx.quadraticCurveTo(w * 0.86, h * 0.56, w * 0.89, h * 0.88);
+        octx.stroke();
+
+        // Neck
+        octx.fillStyle = '#52525B';
+        octx.fillRect(w * 0.43, h * 0.39, w * 0.14, h * 0.10);
+
+        // Editorial Head Silhouette
+        const faceGrad = octx.createLinearGradient(w * 0.32, h * 0.18, w * 0.68, h * 0.44);
+        faceGrad.addColorStop(0, '#EF4444');
+        faceGrad.addColorStop(0.22, '#D4D4D8');
+        faceGrad.addColorStop(0.68, '#71717A');
+        faceGrad.addColorStop(1, '#27272A');
+        octx.fillStyle = faceGrad;
+        octx.beginPath();
+        octx.ellipse(w * 0.5, h * 0.30, w * 0.145, h * 0.15, 0, 0, Math.PI * 2);
+        octx.fill();
+
+        // Jaw / Beard shading
+        octx.fillStyle = 'rgba(18, 18, 22, 0.85)';
+        octx.beginPath();
+        octx.arc(w * 0.5, h * 0.335, w * 0.12, 0.16 * Math.PI, 0.84 * Math.PI);
+        octx.fill();
+
+        // Tousled dark hair with crimson backlight rim
+        octx.fillStyle = '#DC2626';
+        octx.beginPath();
+        octx.ellipse(w * 0.485, h * 0.18, w * 0.19, h * 0.105, -0.08, 0, Math.PI * 2);
+        octx.fill();
+
+        octx.fillStyle = '#18181B';
+        octx.beginPath();
+        octx.ellipse(w * 0.505, h * 0.198, w * 0.172, h * 0.09, -0.04, 0, Math.PI * 2);
+        octx.fill();
+
+        // Dark editorial sunglasses
+        octx.fillStyle = '#050507';
+        octx.fillRect(w * 0.375, h * 0.265, w * 0.11, h * 0.046);
+        octx.fillRect(w * 0.515, h * 0.265, w * 0.11, h * 0.046);
+        octx.fillRect(w * 0.485, h * 0.275, w * 0.03, h * 0.012);
+      }
+
+      // Smart Edge-Connected Dark Studio Background Removal (preserves transparent PNGs untouched)
+      removeDarkBackgroundIfNeeded(offCanvas) {
+        const w = offCanvas.width;
+        const h = offCanvas.height;
+        const octx = offCanvas.getContext('2d');
+        const imgData = octx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+
+        const cornerCoords = [[2, 2], [w - 3, 2], [2, Math.floor(h * 0.3)], [w - 3, Math.floor(h * 0.3)]];
+        let transparentCorners = 0;
+        let bgR = 0, bgG = 0, bgB = 0;
+        for (const [cx, cy] of cornerCoords) {
+          const i = (cy * w + cx) * 4;
+          if (data[i + 3] < 245) transparentCorners++;
+          bgR += data[i]; bgG += data[i + 1]; bgB += data[i + 2];
+        }
+        // Already a transparent cutout PNG -> keep untouched!
+        if (transparentCorners >= 2) return;
+
+        bgR /= cornerCoords.length;
+        bgG /= cornerCoords.length;
+        bgB /= cornerCoords.length;
+        const bgLuma = 0.299 * bgR + 0.587 * bgG + 0.114 * bgB;
+
+        // Only run dark-studio removal if corners are genuinely dark
+        if (bgLuma > 68) return;
+
+        const visited = new Uint8Array(w * h);
+        const queue = new Int32Array(w * h);
+        let head = 0, tail = 0;
+
+        const isBgPixel = (idx) => {
+          const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+          const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+          const dist = Math.hypot(r - bgR, g - bgG, b - bgB);
+          // Protect crimson rim light and bright subject edges
+          const isRedRim = (r - g > 22) && r > 42;
+          if (isRedRim) return false;
+          return dist < 44 && luma < 56;
+        };
+
+        // Seed BFS from top, left, and right outer borders
+        const pushIfBg = (x, y) => {
+          const p = y * w + x;
+          if (visited[p]) return;
+          if (isBgPixel(p * 4)) {
+            visited[p] = 1;
+            queue[tail++] = p;
+          }
+        };
+
+        for (let x = 0; x < w; x++) { pushIfBg(x, 0); pushIfBg(x, 1); }
+        for (let y = 0; y < h; y++) { pushIfBg(0, y); pushIfBg(w - 1, y); }
+
+        while (head < tail) {
+          const p = queue[head++];
+          const x = p % w;
+          const y = (p - x) / w;
+          data[p * 4 + 3] = 0;
+
+          if (x > 0) pushIfBg(x - 1, y);
+          if (x < w - 1) pushIfBg(x + 1, y);
+          if (y > 0) pushIfBg(x, y - 1);
+          if (y < h - 1) pushIfBg(x, y + 1);
+        }
+
+        // Smooth 1px alpha feathering on the cutout edge
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const p = y * w + x;
+            if (visited[p]) continue;
+            const nBg = visited[p - 1] + visited[p + 1] + visited[p - w] + visited[p + w];
+            if (nBg > 0) {
+              const i = p * 4;
+              const luma = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+              if (luma < 68) data[i + 3] = Math.round(data[i + 3] * (1 - nBg * 0.18));
+            }
+          }
+        }
+
+        octx.putImageData(imgData, 0, 0);
+      }
+
+      sampleCanvas(offCanvas) {
+        const octx = offCanvas.getContext('2d');
+        const ow = offCanvas.width;
+        const oh = offCanvas.height;
+        const data = octx.getImageData(0, 0, ow, oh).data;
+
+        const candidates = [];
+        const step = 5;
+        for (let y = 0; y < oh; y += step) {
+          for (let x = 0; x < ow; x += step) {
+            const idx = (y * ow + x) * 4;
+            const r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
+            if (a > 75) {
+              candidates.push({ nx: x / ow, ny: y / oh, r, g, b });
+            }
+          }
+        }
+
+        if (candidates.length < 200) return false;
+
+        const targetCount = this.width < 768 ? 2000 : 3200;
+        const portraitH = Math.min(this.height * 0.92, 840);
+        const portraitW = portraitH * (ow / oh);
+        const offsetX = (this.width - portraitW) / 2;
+        const offsetY = this.height - portraitH;
+
+        this.portraitBounds = { x: offsetX, y: offsetY, w: portraitW, h: portraitH };
+        this.updateFigmaFrameBounds();
+
+        this.particles = [];
+        const stride = Math.max(1, candidates.length / targetCount);
+
+        for (let i = 0; i < targetCount; i++) {
+          const c = candidates[Math.floor(i * stride) % candidates.length];
+          const tx = offsetX + c.nx * portraitW + (Math.random() - 0.5) * 1.4;
+          const ty = offsetY + c.ny * portraitH + (Math.random() - 0.5) * 1.4;
+          const sx = Math.random() * this.width;
+          const sy = Math.random() * this.height;
+          const isCrimson = c.r > c.g + 26;
+
+          this.particles.push({
+            sx, sy, tx, ty,
+            size: 1.25 + Math.random() * 1.35,
+            color: `rgb(${c.r}, ${c.g}, ${c.b})`,
+            driftPhase: Math.random() * Math.PI * 2,
+            driftSpeed: 0.00036 + Math.random() * 0.00062,
+            driftAmp: 12 + Math.random() * 24,
+            curlSign: (Math.random() > 0.5 ? 1 : -1) * (0.45 + Math.random() * 0.85),
+            scatterAlpha: isCrimson ? 0.5 : 0.25
+          });
+        }
+        return true;
+      }
+
+      updateFigmaFrameBounds() {
+        const b = this.portraitBounds;
+        const padX = Math.min(18, b.w * 0.04);
+        const padTop = 10;
+        this.figmaFrame.style.left = `${b.x - padX}px`;
+        this.figmaFrame.style.top = `${b.y + padTop}px`;
+        this.figmaFrame.style.width = `${b.w + padX * 2}px`;
+        this.figmaFrame.style.height = `${b.h - padTop - 16}px`;
+        this.figmaDimTop.textContent = `${Math.round(b.w)}×${Math.round(b.h)}`;
+      }
+
+      loadPortraitFromSrc(src, notifyUser = false) {
+        const off = document.createElement('canvas');
+        off.width = 560;
+        off.height = 700;
+        const octx = off.getContext('2d');
+        const photoBtn = document.getElementById('hud-photo-btn');
+
+        const useFallback = () => {
+          this.drawCrispEditorialFallback(octx, off.width, off.height);
+          this.portraitImg.src = off.toDataURL('image/png');
+          this.figmaDimBottom.textContent = 'EDITORIAL_CUTOUT.SVG';
+          this.sampleCanvas(off);
+        };
+
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          try {
+            octx.clearRect(0, 0, off.width, off.height);
+            const ratio = Math.min(off.width / img.naturalWidth, off.height / img.naturalHeight);
+            const dw = img.naturalWidth * ratio;
+            const dh = img.naturalHeight * ratio;
+            const dx = (off.width - dw) / 2;
+            const dy = off.height - dh;
+            octx.drawImage(img, dx, dy, dw, dh);
+
+            this.removeDarkBackgroundIfNeeded(off);
+            const ok = this.sampleCanvas(off);
+            if (ok) {
+              this.activeImageSrc = src;
+              this.portraitImg.src = off.toDataURL('image/png');
+              this.figmaDimBottom.textContent = 'PORTRAIT_CUTOUT.PNG';
+              // Hide the preview-only Load Photo button automatically when hosted with ./janaaa.png
+              if (src === './janaaa.png' && photoBtn) {
+                photoBtn.classList.add('hidden');
+              }
+              if (notifyUser) showToast('Portrait cutout ready — 3,200 particles rebuilt!');
+            } else {
+              useFallback();
+            }
+          } catch {
+            useFallback();
+          }
+        };
+        img.onerror = useFallback;
+        img.src = src;
+
+        if (!this.particles.length) useFallback();
+      }
+
+      animateHeroStats() {
+        if (this.statsAnimated) return;
+        this.statsAnimated = true;
+        document.querySelectorAll('[data-stat-target]').forEach(el => {
+          const target = Number(el.dataset.statTarget);
+          const pad = Number(el.dataset.statPad || 0);
+          const suffix = el.dataset.statSuffix || '';
+          const duration = 680;
+          const t0 = performance.now();
+          const step = (now) => {
+            const p = clamp((now - t0) / duration, 0, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = Math.round(lerp(0, target, eased));
+            const formatted = pad > 0 ? String(val).padStart(pad, '0') : String(val);
+            el.textContent = `${formatted}${suffix}`;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+      }
+
+      onScroll() {
+        if (!this.section) return;
+        const rect = this.section.getBoundingClientRect();
+        const scrollable = this.section.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return;
+        this.targetProgress = clamp(-rect.top / scrollable, 0, 1);
+      }
+
+      update(now) {
+        if (!this.section || !this.nameTarget || !this.nameGlider) return;
+        this.smoothProgress += (this.targetProgress - this.smoothProgress) * 0.11;
+        const p = this.smoothProgress;
+
+        // 0. Screen 0 Scroll Cue fade out
+        if (this.scrollCue) {
+          this.scrollCue.style.opacity = 1 - smoothstep(0.01, 0.12, p);
+        }
+
+        // 1. Particle Cloud Swirl & Convergence (p = 0.08 -> 0.65) -> Dissolve into Crisp Portrait (p = 0.55 -> 0.88)
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, this.width, this.height);
+
+        const formT = smoothstep(0.08, 0.65, p);
+        const materializeT = smoothstep(0.55, 0.88, p);
+        const particleFadeOut = 1 - materializeT;
+
+        const cx = this.width / 2;
+        const cy = this.height / 2;
+
+        if (particleFadeOut > 0.01) {
+          for (let i = 0; i < this.particles.length; i++) {
+            const pt = this.particles[i];
+            const driftX = Math.cos(now * pt.driftSpeed + pt.driftPhase) * pt.driftAmp * (1 - formT);
+            const driftY = Math.sin(now * pt.driftSpeed + pt.driftPhase) * pt.driftAmp * (1 - formT);
+
+            const startX = pt.sx + driftX;
+            const startY = pt.sy + driftY;
+
+            const swirl = Math.sin(formT * Math.PI) * pt.curlSign * 56;
+            const baseX = lerp(startX, pt.tx, formT);
+            const baseY = lerp(startY, pt.ty, formT);
+
+            const angleToCenter = Math.atan2(baseY - cy, baseX - cx);
+            const px = baseX + Math.cos(angleToCenter + Math.PI / 2) * swirl;
+            const py = baseY + Math.sin(angleToCenter + Math.PI / 2) * swirl;
+
+            ctx.globalAlpha = lerp(pt.scatterAlpha, 0.98, formT) * particleFadeOut;
+            ctx.fillStyle = pt.color;
+            ctx.fillRect(px, py, pt.size, pt.size);
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // 2. Razor-Sharp Cutout Portrait Materialization (p = 0.55 -> 0.88)
+        this.portraitWrap.style.opacity = materializeT;
+        this.portraitWrap.style.transform = `scale(${lerp(0.985, 1, materializeT)})`;
+
+        // 3. Cyan Figma Selection Box Around Portrait During Assembly (p = 0.25 -> 0.72)
+        const frameIn = smoothstep(0.24, 0.36, p);
+        const frameOut = 1 - smoothstep(0.68, 0.80, p);
+        const frameAlpha = frameIn * frameOut;
+        this.figmaFrame.style.opacity = frameAlpha;
+        this.figmaFrameActive = frameAlpha > 0.15;
+
+        // 4. Gliding Name (Dead-Center -> Left Column)
+        const nameT = smoothstep(0.08, 0.48, p);
+        const targetRect = this.nameTarget.getBoundingClientRect();
+        const isDesktop = this.width >= 1024;
+        const endX = isDesktop ? targetRect.left + (this.nameGlider.offsetWidth * 0.40) : this.width / 2;
+        const endY = targetRect.top + targetRect.height * 0.5;
+
+        const curX = lerp(this.width / 2, endX, nameT);
+        const curY = lerp(this.height / 2, endY, nameT);
+        const curScale = lerp(1.04, isDesktop ? 0.78 : 0.72, nameT);
+
+        this.nameGlider.style.left = `${curX}px`;
+        this.nameGlider.style.top = `${curY}px`;
+        this.nameGlider.style.transform = `translate(-50%, -50%) scale(${curScale})`;
+        this.nameGlider.style.textAlign = nameT > 0.55 && isDesktop ? 'left' : 'center';
+
+        // 5. Sticky Navbar Slide-Down (0.30 -> 0.52)
+        const navT = smoothstep(0.30, 0.52, p);
+        this.navbar.style.opacity = navT;
+        this.navbar.style.transform = `translateY(${lerp(-100, 0, navT)}%)`;
+
+        // 6. Crimson Glow & Bottom Fade
+        const glowT = smoothstep(0.45, 0.80, p);
+        this.rimGlow.style.opacity = glowT;
+        this.bottomFade.style.opacity = glowT;
+
+        // 7. Giant PORTFOLIO Background Text
+        const bgT = smoothstep(0.32, 0.76, p);
+        this.portfolioBg.style.opacity = bgT;
+        this.portfolioBg.style.letterSpacing = `${lerp(0.18, -0.02, bgT)}em`;
+
+        // 8. Left Bio/CTA & Right Stats
+        const leftT = smoothstep(0.45, 0.82, p);
+        this.leftDetails.style.opacity = leftT;
+        this.leftDetails.style.transform = `translateY(${lerp(22, 0, leftT)}px)`;
+
+        const rightT = smoothstep(0.52, 0.88, p);
+        this.rightDetails.style.opacity = rightT;
+        this.rightDetails.style.transform = `translateY(${lerp(22, 0, rightT)}px)`;
+
+        if (rightT > 0.45) this.animateHeroStats();
+        else if (rightT < 0.05) this.statsAnimated = false;
+
+        if (window.agentEngine) {
+          if (p > 0.65) window.agentEngine.builtSections.add('hero');
+          else if (p < 0.2) window.agentEngine.builtSections.delete('hero');
+        }
+      }
+    }
+
+    /* ---------------------------------------------------------
+     * 2. FLAGSHIP GITHUB PROJECTS + FULL-WIDTH CURSOR EXPANSION
+     * --------------------------------------------------------- */
+    const PROJECTS = [
+      {
+        id: '01',
+        title: 'SYNAPSE',
+        category: 'systems',
+        categoryLabel: 'Systems & Quant',
+        status: 'ACTIVE',
+        statusStyle: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35',
+        statusDot: 'bg-emerald-400 animate-pulse',
+        summary: 'Self-hosted quantitative trading intelligence platform built on an event-driven modular architecture. Combines real-time options analytics, Black-Scholes pricing, Greeks computation, high-throughput market-data processing, modular background workers, a dark-terminal live dashboard, and an LLM-assisted reasoning layer for actionable trading intelligence.',
+        highlights: [
+          'Event-driven modular worker architecture with Redis pub/sub streams',
+          'Real-time Black-Scholes pricing engine & live Greeks (Δ, Γ, Θ, ν) computation',
+          'Dark-terminal live dashboard paired with local Ollama LLM reasoning layer'
+        ],
+        tags: ['Python', 'FastAPI', 'Redis', 'PostgreSQL', 'Ollama'],
+        link: 'https://github.com/novrhyp-jana',
+        mockup: `
+          <div class="h-full flex flex-col justify-between p-4 bg-[#060609] font-mono text-[9px]">
+            <div class="flex justify-between text-zinc-500"><span>SYNAPSE // QUANT TERMINAL</span><span class="text-emerald-400">● REDIS ACTIVE</span></div>
+            <div class="grid grid-cols-12 gap-2.5 my-2.5 flex-1 items-center">
+              <div class="col-span-7 h-full min-h-[84px] rounded border border-hairline bg-obsidian p-2 flex flex-col justify-between">
+                <div class="flex justify-between text-[8px] text-zinc-400"><span>OPTIONS PAYOFF</span><span class="text-blood-glow">IV 24.8%</span></div>
+                <svg class="w-full h-12" viewBox="0 0 180 48" fill="none">
+                  <path d="M4 40 Q40 34 72 18 T136 22 T176 8" stroke="#EF4444" stroke-width="1.8" fill="none"/>
+                  <circle cx="136" cy="22" r="2.5" fill="#EF4444"/>
+                </svg>
+              </div>
+              <div class="col-span-5 space-y-1.5 text-[8px]">
+                <div class="p-1.5 rounded bg-card border border-hairline flex justify-between"><span class="text-zinc-500">DELTA</span><span class="text-emerald-400">0.642</span></div>
+                <div class="p-1.5 rounded bg-card border border-hairline flex justify-between"><span class="text-zinc-500">THETA</span><span class="text-blood-glow">-0.048</span></div>
+                <div class="p-1.5 rounded bg-card border border-hairline flex justify-between"><span class="text-zinc-500">OLLAMA</span><span class="text-zinc-200">READY</span></div>
+              </div>
+            </div>
+            <div class="flex justify-between text-zinc-500 border-t border-hairline pt-2"><span>FASTAPI · POSTGRESQL</span><span class="text-zinc-300">BLACK-SCHOLES v2</span></div>
+          </div>`
+      },
+      {
+        id: '02',
+        title: 'tiny-gpt-llm',
+        category: 'ai',
+        categoryLabel: 'AI & LLM',
+        status: 'ACTIVE BUILD',
+        statusStyle: 'bg-amber-500/15 text-amber-400 border border-amber-500/35',
+        statusDot: 'bg-amber-400 animate-pulse',
+        summary: 'A GPT-style causal language model engineered completely from scratch—featuring a custom tokenizer, token and positional embeddings, multi-head self-attention, stacked transformer blocks, custom training loop, and autoregressive inference. Built to understand how LLMs truly work below the API layer, optimized to train within a practical 6 GB VRAM budget.',
+        highlights: [
+          'Zero-abstraction PyTorch implementation: tokenizer, embeddings, multi-head attention',
+          'Mixed-precision FP16/BF16 training loop engineered for a 6 GB VRAM budget',
+          'Custom autoregressive sampling with temperature & top-k decoding'
+        ],
+        tags: ['Python', 'PyTorch', 'Mixed Precision', '6GB VRAM'],
+        link: 'https://github.com/novrhyp-jana',
+        mockup: `
+          <div class="h-full flex flex-col justify-between p-4 bg-[#060609] font-mono text-[9px]">
+            <div class="flex justify-between text-zinc-500"><span>TINY-GPT // PYTORCH</span><span class="text-amber-400">5.4 / 6.0 GB VRAM</span></div>
+            <div class="grid grid-cols-12 gap-2.5 my-2.5 flex-1 items-center">
+              <div class="col-span-7 h-full min-h-[84px] rounded border border-hairline bg-obsidian p-2 flex flex-col justify-between">
+                <div class="flex justify-between text-[8px] text-zinc-400"><span>TRAIN LOSS</span><span class="text-emerald-400">1.42 ↓</span></div>
+                <svg class="w-full h-12" viewBox="0 0 180 48" fill="none">
+                  <path d="M4 6 Q36 16 74 28 T176 42" stroke="#38BDF8" stroke-width="1.8" fill="none"/>
+                </svg>
+              </div>
+              <div class="col-span-5 grid grid-cols-4 gap-1 p-1.5 rounded bg-card border border-hairline">
+                <span class="h-3 rounded-sm bg-blood-glow/90"></span><span class="h-3 rounded-sm bg-blood-deep/30"></span><span class="h-3 rounded-sm bg-obsidian"></span><span class="h-3 rounded-sm bg-obsidian"></span>
+                <span class="h-3 rounded-sm bg-blood-base/70"></span><span class="h-3 rounded-sm bg-blood-glow/85"></span><span class="h-3 rounded-sm bg-obsidian"></span><span class="h-3 rounded-sm bg-obsidian"></span>
+                <span class="h-3 rounded-sm bg-blood-deep/50"></span><span class="h-3 rounded-sm bg-blood-base/60"></span><span class="h-3 rounded-sm bg-blood-glow"></span><span class="h-3 rounded-sm bg-obsidian"></span>
+                <span class="h-3 rounded-sm bg-blood-deep/30"></span><span class="h-3 rounded-sm bg-blood-deep/50"></span><span class="h-3 rounded-sm bg-blood-base/75"></span><span class="h-3 rounded-sm bg-blood-glow"></span>
+              </div>
+            </div>
+            <div class="flex justify-between text-zinc-500 border-t border-hairline pt-2"><span>CAUSAL MASK · MHA</span><span class="text-zinc-300">FP16 MIXED</span></div>
+          </div>`
+      },
+      {
+        id: '03',
+        title: 'XEB-G',
+        category: 'ai',
+        categoryLabel: 'AI & LLM',
+        status: 'STABLE',
+        statusStyle: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35',
+        statusDot: 'bg-emerald-400',
+        summary: 'A personal AI workspace OS engineered with persistent project context, multi-channel chat, AI-assisted planning, and provider-agnostic inference. Moves seamlessly between local Ollama models and cloud AI providers without ever rebuilding the workspace around a single model ecosystem.',
+        highlights: [
+          'Provider-agnostic inference router switching seamlessly between Ollama & cloud APIs',
+          'Persistent SQLite project memory, multi-channel threads, and task planning',
+          'Snappy React + FastAPI workspace engineered for zero vendor lock-in'
+        ],
+        tags: ['React', 'FastAPI', 'SQLite', 'Ollama'],
+        link: 'https://github.com/novrhyp-jana',
+        mockup: `
+          <div class="h-full flex flex-col justify-between p-4 bg-[#060609] font-mono text-[9px]">
+            <div class="flex justify-between text-zinc-500"><span>XEB-G // AI WORKSPACE OS</span><span class="text-emerald-400">MULTI-PROVIDER</span></div>
+            <div class="grid grid-cols-12 gap-2 my-2.5 flex-1">
+              <div class="col-span-4 rounded bg-card border border-hairline p-2 space-y-1.5 text-[7.5px]">
+                <div class="text-blood-glow font-semibold"># architecture</div>
+                <div class="text-zinc-400"># research-notes</div>
+                <div class="text-zinc-500"># sprint-plan</div>
+              </div>
+              <div class="col-span-8 rounded bg-obsidian border border-hairline p-2 flex flex-col justify-between text-[8px]">
+                <div class="text-zinc-300">&gt; Context synced (SQLite · 14 docs)</div>
+                <div class="flex gap-1.5 mt-2">
+                  <span class="px-1.5 py-0.5 rounded bg-blood-deep/50 text-blood-glow border border-blood-bright/40">Ollama Local</span>
+                  <span class="px-1.5 py-0.5 rounded bg-card text-zinc-400 border border-hairline">Cloud API</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-between text-zinc-500 border-t border-hairline pt-2"><span>REACT · FASTAPI</span><span class="text-zinc-300">PERSISTENT OS</span></div>
+          </div>`
+      },
+      {
+        id: '04',
+        title: 'GeoDiscover',
+        category: 'web',
+        categoryLabel: 'Geo & Web',
+        status: 'LIVE',
+        statusStyle: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35',
+        statusDot: 'bg-emerald-400 animate-pulse',
+        summary: 'A location-first discovery platform that connects digital communities with real-world exploration. Enables users to discover, document, and share location-based finds and urban green spaces through a fast, interactive map-driven web experience built for community mapping.',
+        highlights: [
+          'Interactive map-driven exploration for urban green spaces & community finds',
+          'Clean TypeScript + React architecture built for GeoImpathon 1.0 (Team GD)',
+          'Real-time pin documentation and spatial discovery filtering'
+        ],
+        tags: ['TypeScript', 'React', 'MapLibre'],
+        link: 'https://github.com/novrhyp-jana/GeoDiscover',
+        mockup: `
+          <div class="h-full flex flex-col justify-between p-4 bg-[#060609] font-mono text-[9px]">
+            <div class="flex justify-between text-zinc-500"><span>GEODISCOVER // LIVE MAP</span><span class="text-emerald-400">● EXPLORE</span></div>
+            <div class="relative flex-1 min-h-[84px] my-2.5 rounded border border-hairline bg-obsidian overflow-hidden">
+              <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(to right, #38BDF8 1px, transparent 1px), linear-gradient(to bottom, #38BDF8 1px, transparent 1px); background-size: 16px 16px;"></div>
+              <svg class="w-full h-full relative z-10" viewBox="0 0 220 76" fill="none">
+                <polygon points="34,54 70,18 122,26 106,62" fill="rgba(16,185,129,0.22)" stroke="#10B981" stroke-width="1.2"/>
+                <polygon points="132,20 184,16 194,54 144,60" fill="rgba(220,38,38,0.18)" stroke="#EF4444" stroke-width="1.2"/>
+                <circle cx="76" cy="40" r="3.5" fill="#10B981"/>
+                <circle cx="162" cy="38" r="3.5" fill="#EF4444"/>
+              </svg>
+            </div>
+            <div class="flex justify-between text-zinc-500 border-t border-hairline pt-2"><span>TYPESCRIPT · REACT</span><span class="text-zinc-300">COMMUNITY MAPPING</span></div>
+          </div>`
+      }
+    ];
+
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    function updateTabUnderline(activeBtn) {
+      const underline = document.getElementById('tab-underline');
+      if (!underline || !activeBtn) return;
+      underline.style.width = `${activeBtn.offsetWidth - 12}px`;
+      underline.style.left = `${activeBtn.offsetLeft + 6}px`;
+    }
+
+    function renderProjects(initial = false, triggerCursorExpand = false) {
+      const grid = document.getElementById('projects-grid');
+      const empty = document.getElementById('projects-empty');
+
+      const filtered = PROJECTS.filter(p => {
+        const matchCat = activeCategory === 'all' || p.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.tags.some(t => t.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      const isSingle = filtered.length === 1;
+      // Dynamically adapt grid columns so there is NEVER empty right-hand space
+      grid.className = isSingle
+        ? 'grid grid-cols-1 gap-6 transition-all duration-300'
+        : 'grid grid-cols-1 lg:grid-cols-2 gap-6 transition-all duration-300';
+
+      const alreadyBuilt = !initial || (window.agentEngine && (window.agentEngine.instantMode || window.agentEngine.builtSections.has('projects')));
+
+      grid.innerHTML = filtered.map((p, idx) => {
+        if (isSingle) {
+          // Full-Width Dramatic Horizontal Split (55% Preview Left / 45% Architecture Breakdown Right)
+          return `
+            <article data-build="projects" data-order="${4 + idx}" onclick="openProjectModal('${p.id}')"
+                     class="${alreadyBuilt ? 'built' : ''} project-card-anim project-card-entering metal-card rounded-2xl overflow-hidden cursor-pointer group hover:border-blood-glow/75 grid grid-cols-1 lg:grid-cols-12">
+              <div class="lg:col-span-7 min-h-[260px] lg:min-h-[340px] border-b lg:border-b-0 lg:border-r border-hairline overflow-hidden relative">
+                ${p.mockup}
+              </div>
+              <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-display text-5xl text-blood-glow leading-none">${p.id}</span>
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded ${p.statusStyle}">
+                        <span class="w-1.5 h-1.5 rounded-full ${p.statusDot}"></span>
+                        ${p.status}
+                      </span>
+                      <span class="font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 rounded bg-obsidian border border-hairline text-zinc-400">${p.categoryLabel}</span>
+                    </div>
+                  </div>
+                  <h3 class="text-2xl sm:text-3xl font-bold text-white mt-4 group-hover:text-blood-glow transition-colors flex items-center justify-between gap-2">
+                    <span>${p.title}</span>
+                    <span class="text-zinc-500 group-hover:text-blood-glow group-hover:translate-x-1 transition-all shrink-0">→</span>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-zinc-300 mt-3 leading-relaxed">${p.summary}</p>
+                  <ul class="mt-4 space-y-1.5 text-xs text-zinc-400">
+                    ${p.highlights.map(h => `<li class="flex items-start gap-2"><span class="text-blood-glow mt-0.5">▸</span><span>${h}</span></li>`).join('')}
+                  </ul>
+                </div>
+                <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-hairline">
+                  <div class="flex flex-wrap gap-1.5">
+                    ${p.tags.map(t => `<span class="font-mono text-[9px] px-2 py-0.5 rounded bg-obsidian border border-hairline text-zinc-300">${t}</span>`).join('')}
+                  </div>
+                  <a href="${p.link}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                     class="font-mono text-xs text-blood-glow hover:text-white shrink-0">GitHub ↗</a>
+                </div>
+              </div>
+            </article>`;
+        }
+
+        // Standard 2-Column Card (for 2 or 4 cards)
+        return `
+          <article data-build="projects" data-order="${4 + idx}" onclick="openProjectModal('${p.id}')"
+                   class="${alreadyBuilt ? 'built' : ''} project-card-anim project-card-entering metal-card rounded-2xl overflow-hidden cursor-pointer group hover:border-blood-glow/75 flex flex-col">
+            <div class="h-52 border-b border-hairline overflow-hidden relative">${p.mockup}</div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display text-4xl text-blood-glow leading-none">${p.id}</span>
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded ${p.statusStyle}">
+                      <span class="w-1.5 h-1.5 rounded-full ${p.statusDot}"></span>
+                      ${p.status}
+                    </span>
+                    <span class="font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 rounded bg-obsidian border border-hairline text-zinc-400">${p.categoryLabel}</span>
+                  </div>
+                </div>
+                <h3 class="text-lg sm:text-xl font-bold text-white mt-3 group-hover:text-blood-glow transition-colors flex items-center justify-between gap-2">
+                  <span>${p.title}</span>
+                  <span class="text-zinc-500 group-hover:text-blood-glow group-hover:translate-x-1 transition-all shrink-0">→</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">${p.summary}</p>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-5 pt-3.5 border-t border-hairline">
+                <div class="flex flex-wrap gap-1.5">
+                  ${p.tags.map(t => `<span class="font-mono text-[9px] px-2 py-0.5 rounded bg-obsidian border border-hairline text-zinc-400">${t}</span>`).join('')}
+                </div>
+                <a href="${p.link}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                   class="font-mono text-[10px] text-zinc-400 hover:text-blood-glow shrink-0">GitHub ↗</a>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+
+      // Smoothly settle entering cards & trigger cursor expansion choreography
+      requestAnimationFrame(() => {
+        const cards = Array.from(grid.querySelectorAll('article'));
+        cards.forEach(c => c.classList.remove('project-card-entering'));
+        if (triggerCursorExpand && window.agentEngine) {
+          window.agentEngine.animateFilterExpansion(cards);
+        }
+      });
+    }
+
+    function openProjectModal(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modal-index').textContent = p.id;
+      const statusEl = document.getElementById('modal-status');
+      statusEl.textContent = p.status;
+      statusEl.className = `font-mono text-[10px] px-2 py-0.5 rounded uppercase ${p.statusStyle}`;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-cat').textContent = `${p.categoryLabel} // Flagship Repository`;
+      document.getElementById('modal-desc').textContent = p.summary;
+      document.getElementById('modal-highlights').innerHTML = p.highlights.map(h =>
+        `<li class="flex items-start gap-2"><span class="text-blood-glow mt-0.5">▸</span><span>${h}</span></li>`
+      ).join('');
+      document.getElementById('modal-tags').innerHTML = p.tags.map(t =>
+        `<span class="px-2.5 py-1 rounded bg-obsidian border border-hairline font-mono text-[10px] text-zinc-300">${t}</span>`
+      ).join('');
+      document.getElementById('modal-github-link').href = p.link;
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    const closeModal = () => {
+      const m = document.getElementById('project-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeModal();
+    });
+
+    const tabBtns = document.querySelectorAll('.filter-tab');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => { b.classList.remove('text-white'); b.classList.add('text-zinc-400'); });
+        btn.classList.add('text-white'); btn.classList.remove('text-zinc-400');
+        activeCategory = btn.dataset.filter;
+        updateTabUnderline(btn);
+        renderProjects(false, true);
+      });
+    });
+    document.getElementById('project-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProjects(false, false);
+    });
+
+    renderProjects(true, false);
+    window.addEventListener('load', () => updateTabUnderline(tabBtns[0]));
+
+    /* ---------------------------------------------------------
+     * 3. RENDER 20 PRODUCTION TOOLS TECH STACK GRID
+     * --------------------------------------------------------- */
+    (function renderTechStack() {
+      const tools = [
+        'Python', 'Java', 'TypeScript', 'C / C++', 'PyTorch',
+        'Ollama', 'FastAPI', 'Spring Boot', 'React', 'Tailwind CSS',
+        'Flutter / Dart', 'PostgreSQL', 'Redis', 'SQLite / H2', 'Supabase & GCP',
+        'Linux (RHEL / Kali)', 'Docker & Git', 'MapLibre', 'CyberChef / CTF', 'Figma & Procreate'
+      ];
+      const grid = document.getElementById('stack-grid');
+      grid.innerHTML = tools.map((name, i) => `
+        <div data-build="stack" data-order="${3 + i}" class="metal-card rounded-xl p-3.5 sm:p-4 flex items-center gap-3 hover:border-blood-glow/70 transition-all group">
+          <span class="w-2 h-2 rounded-sm bg-blood-base group-hover:bg-blood-glow shrink-0 transition-colors"></span>
+          <span class="font-mono text-[11px] text-zinc-300 group-hover:text-white truncate">${name}</span>
+        </div>
+      `).join('');
+    })();
+
+    /* ---------------------------------------------------------
+     * 4. COMPARISON SLIDER & ACCORDION
+     * --------------------------------------------------------- */
+    (function initSlider() {
+      const stage = document.getElementById('compare-stage');
+      const wf = document.getElementById('compare-wireframe');
+      const handle = document.getElementById('compare-handle');
+      let percent = 50, dragging = false;
+
+      const setPercent = (v) => {
+        percent = clamp(v, 5, 95);
+        wf.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
+        handle.style.left = `${percent}%`;
+        stage.setAttribute('aria-valuenow', Math.round(percent));
+      };
+      const toPct = (x) => ((x - stage.getBoundingClientRect().left) / stage.offsetWidth) * 100;
+
+      stage.addEventListener('mousedown', (e) => { dragging = true; setPercent(toPct(e.clientX)); });
+      window.addEventListener('mousemove', (e) => { if (dragging) setPercent(toPct(e.clientX)); });
+      window.addEventListener('mouseup', () => dragging = false);
+      stage.addEventListener('touchstart', (e) => { dragging = true; setPercent(toPct(e.touches[0].clientX)); }, { passive: true });
+      window.addEventListener('touchmove', (e) => { if (dragging) setPercent(toPct(e.touches[0].clientX)); }, { passive: true });
+      window.addEventListener('touchend', () => dragging = false);
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); setPercent(percent - 5); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); setPercent(percent + 5); }
+      });
+    })();
+
+    document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.accordion-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.accordion-item').forEach(el => {
+          el.classList.remove('open');
+          const b = el.querySelector('.accordion-trigger');
+          const ic = el.querySelector('.accordion-icon');
+          const dt = b.querySelector('span');
+          b.classList.remove('border-blood-glow'); b.classList.add('border-transparent');
+          ic.classList.remove('rotate-45', 'text-blood-glow'); ic.classList.add('text-zinc-500');
+          dt.classList.remove('text-blood-glow'); dt.classList.add('text-zinc-400');
+        });
+        if (!wasOpen) {
+          item.classList.add('open');
+          const ic = item.querySelector('.accordion-icon');
+          const dt = trigger.querySelector('span');
+          trigger.classList.add('border-blood-glow'); trigger.classList.remove('border-transparent');
+          ic.classList.add('rotate-45', 'text-blood-glow'); ic.classList.remove('text-zinc-500');
+          dt.classList.add('text-blood-glow'); dt.classList.remove('text-zinc-400');
+        }
+      });
+    });
+
+    /* ---------------------------------------------------------
+     * 5. SLOWER, AUTO-REPLAYING SWARM + FILTER EXPANSION ENGINE
+     * --------------------------------------------------------- */
+    const SECTION_IDS = ['hero', 'projects', 'stack', 'craft', 'about', 'experience', 'contact'];
+
+    class AgentSwarmEngine {
+      constructor(heroController) {
+        this.hero = heroController;
+        this.preloader = document.getElementById('preloader');
+        this.cursorLayer = document.getElementById('cursor-layer');
+        this.wireframeLayer = document.getElementById('wireframe-layer');
+        this.hudStatus = document.getElementById('hud-status');
+        this.pauseBtn = document.getElementById('hud-pause-btn');
+        this.instantBtn = document.getElementById('hud-instant-btn');
+
+        this.preloaderCount = 16;
+        this.swarmCount = 12;
+        this.cursors = [];
+        this.queue = [];
+        this.builtSections = new Set();
+        this.activeSections = new Set();
+
+        this.paused = false;
+        this.instantMode = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.preloaderPhase = 'orbit';
+        this.preloaderStart = performance.now();
+        this.lastDispatchTime = 0;
+
+        this.initCursors(this.preloaderCount);
+        this.initObserver();
+        this.initAutoReplayScrollListener();
+        this.initHudControls();
+
+        if (this.instantMode) {
+          this.preloader.style.display = 'none';
+          this.preloaderPhase = 'done';
+          this.toggleInstantMode(true);
+        }
+        this.startLoop();
+      }
+
+      createCursorEl() {
+        const div = document.createElement('div');
+        div.className = 'agent-cursor';
+        div.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" class="w-full h-full">
+            <path d="M4 3L20 11L12.5 13.5L9.5 21L4 3Z" fill="#FFFFFF" stroke="#050507" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>`;
+        return div;
+      }
+
+      initCursors(count) {
+        this.cursorLayer.innerHTML = '';
+        this.cursors = [];
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
+        const radius = window.innerWidth < 768 ? 88 : 126;
+
+        for (let i = 0; i < count; i++) {
+          const el = this.createCursorEl();
+          this.cursorLayer.appendChild(el);
+          const angle = (i / count) * Math.PI * 2;
+          this.cursors.push({
+            id: i,
+            el,
+            x: cx + Math.cos(angle) * radius,
+            y: cy + Math.sin(angle) * radius,
+            startX: cx, startY: cy,
+            angle,
+            baseRadius: radius,
+            state: 'orbit',
+            task: null,
+            flightStart: 0,
+            flightDuration: 750,
+            pauseStart: 0,
+            driftSeed: i * 1.43,
+            marginSide: i % 2 === 0 ? 'left' : 'right'
+          });
+        }
+      }
+
+      initObserver() {
+        this.observer = new IntersectionObserver((entries) => {
+          if (this.instantMode || this.preloaderPhase !== 'done') return;
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const secId = entry.target.id;
+              if (secId !== 'hero' && !this.builtSections.has(secId) && !this.activeSections.has(secId)) {
+                this.queueSection(secId);
+              }
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '-6% 0px -12% 0px' });
+
+        SECTION_IDS.forEach(id => {
+          if (id === 'hero') return;
+          const el = document.getElementById(id);
+          if (el) this.observer.observe(el);
+        });
+      }
+
+      // Auto-Reset on Scroll Up
+      initAutoReplayScrollListener() {
+        window.addEventListener('scroll', () => {
+          if (this.instantMode || this.preloaderPhase !== 'done') return;
+          const thresholdY = window.innerHeight * 0.92;
+          SECTION_IDS.forEach(secId => {
+            if (secId === 'hero') return;
+            const sec = document.getElementById(secId);
+            if (!sec) return;
+            const rect = sec.getBoundingClientRect();
+            if (rect.top > thresholdY && (this.builtSections.has(secId) || this.activeSections.has(secId))) {
+              this.resetSection(secId);
+            }
+          });
+        }, { passive: true });
+      }
+
+      resetSection(secId) {
+        this.builtSections.delete(secId);
+        this.activeSections.delete(secId);
+
+        this.cursors.forEach(c => {
+          if (c.task && c.task.secId === secId) {
+            c.task = null;
+            c.state = 'idle';
+          }
+        });
+
+        this.queue = this.queue.filter(t => {
+          if (t.secId === secId) {
+            if (t.box) t.box.remove();
+            return false;
+          }
+          return true;
+        });
+
+        document.querySelectorAll(`[data-build="${secId}"]`).forEach(el => {
+          el.classList.add('reset-instant');
+          el.classList.remove('built');
+          void el.offsetWidth;
+          el.classList.remove('reset-instant');
+        });
+
+        this.updateHud();
+      }
+
+      // Dispatches 3-4 cursors to frame & expand newly filtered project cards
+      animateFilterExpansion(cards) {
+        if (this.instantMode || this.paused || this.preloaderPhase !== 'done' || !cards.length) return;
+        const freeCursors = this.cursors.filter(c => c.state === 'idle').slice(0, Math.min(4, Math.max(3, cards.length)));
+        const now = performance.now();
+
+        cards.forEach((card, idx) => {
+          const cursor = freeCursors[idx % freeCursors.length];
+          if (!cursor) return;
+          const task = {
+            secId: 'projects-filter',
+            el: card,
+            box: null,
+            claimed: true,
+            done: false,
+            isFilterExpand: true
+          };
+          cursor.task = task;
+          cursor.startX = cursor.x;
+          cursor.startY = cursor.y;
+          cursor.flightStart = now + idx * 80;
+          cursor.flightDuration = 520;
+          cursor.state = 'flying';
+        });
+      }
+
+      initHudControls() {
+        document.querySelectorAll('.hud-dot').forEach(dot => {
+          dot.addEventListener('click', () => {
+            const target = document.getElementById(dot.dataset.goto);
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        this.pauseBtn.addEventListener('click', () => {
+          if (this.instantMode) return;
+          this.paused = !this.paused;
+          this.pauseBtn.textContent = this.paused ? 'Play' : 'Pause';
+          showToast(this.paused ? 'Agent swarm paused' : 'Agent swarm resumed');
+        });
+
+        this.instantBtn.addEventListener('click', () => {
+          this.toggleInstantMode(!this.instantMode);
+        });
+      }
+
+      toggleInstantMode(enable) {
+        this.instantMode = enable;
+        this.paused = false;
+        this.pauseBtn.textContent = 'Pause';
+        this.instantBtn.textContent = enable ? 'Swarm On' : 'Instant';
+
+        if (enable) {
+          this.queue.forEach(t => t.box && t.box.remove());
+          this.queue = [];
+          this.wireframeLayer.innerHTML = '';
+          this.cursors.forEach(c => { c.task = null; c.state = 'idle'; c.el.style.opacity = '0'; });
+          document.querySelectorAll('[data-build]').forEach(el => el.classList.add('built'));
+          SECTION_IDS.forEach(id => this.builtSections.add(id));
+          showToast('Instant Mode active — all sections revealed');
+        } else {
+          this.cursors.forEach(c => { c.el.style.opacity = '1'; });
+          showToast('Swarm Mode active — scroll to watch sections build');
+        }
+        this.updateHud();
+      }
+
+      updateHud() {
+        const count = this.builtSections.size;
+        this.hudStatus.textContent = this.instantMode
+          ? `Instant mode · 7/7 built`
+          : `${this.swarmCount} agents · ${count}/7 built`;
+
+        document.querySelectorAll('.hud-dot').forEach(dot => {
+          const isBuilt = this.builtSections.has(dot.dataset.goto);
+          dot.classList.toggle('bg-blood-glow', isBuilt);
+          dot.classList.toggle('shadow-[0_0_8px_#EF4444]', isBuilt);
+          dot.classList.toggle('bg-zinc-700', !isBuilt);
+        });
+      }
+
+      queueSection(secId) {
+        this.activeSections.add(secId);
+        const elements = Array.from(document.querySelectorAll(`[data-build="${secId}"]`))
+          .sort((a, b) => Number(a.dataset.order || 0) - Number(b.dataset.order || 0));
+
+        if (!elements.length) {
+          this.builtSections.add(secId);
+          this.activeSections.delete(secId);
+          this.updateHud();
+          return;
+        }
+
+        elements.forEach(el => {
+          this.queue.push({ secId, el, box: null, claimed: false, done: false });
+        });
+      }
+
+      drawFigmaBox(task, pulseHandles = false) {
+        const rect = task.el.getBoundingClientRect();
+        const docX = rect.left + window.scrollX;
+        const docY = rect.top + window.scrollY;
+        const w = Math.max(24, rect.width);
+        const h = Math.max(16, rect.height);
+        const hCls = pulseHandles ? 'pulse-handle' : '';
+
+        const box = document.createElement('div');
+        box.className = 'figma-box';
+        box.style.left = `${docX}px`;
+        box.style.top = `${docY}px`;
+        box.style.width = `${w}px`;
+        box.style.height = `${h}px`;
+        box.innerHTML = `
+          <span class="figma-handle tl ${hCls}"></span>
+          <span class="figma-handle tr ${hCls}"></span>
+          <span class="figma-handle bl ${hCls}"></span>
+          <span class="figma-handle br ${hCls}"></span>
+          <span class="figma-badge">${Math.round(w)}×${Math.round(h)}</span>
+        `;
+        this.wireframeLayer.appendChild(box);
+        task.box = box;
+      }
+
+      spawnRipple(x, y) {
+        const r = document.createElement('div');
+        r.className = 'cursor-ripple';
+        r.style.left = `${x}px`;
+        r.style.top = `${y}px`;
+        this.cursorLayer.appendChild(r);
+        setTimeout(() => r.remove(), 520);
+      }
+
+      checkSectionDone(secId) {
+        if (secId === 'projects-filter') return;
+        const remaining = this.queue.some(t => t.secId === secId && !t.done);
+        if (!remaining) {
+          this.builtSections.add(secId);
+          this.activeSections.delete(secId);
+          this.updateHud();
+        }
+      }
+
+      startLoop() {
+        const loop = (now) => {
+          requestAnimationFrame(loop);
+
+          this.hero.update(now);
+          this.updateHud();
+
+          if (this.paused || this.instantMode) return;
+
+          const cx = window.innerWidth / 2;
+          const cy = window.innerHeight / 2;
+
+          // PHASE 1: Preloader (16 cursors orbit -> spiral inward -> burst out)
+          if (this.preloaderPhase !== 'done') {
+            const elapsed = now - this.preloaderStart;
+            if (elapsed < 1100) {
+              this.cursors.forEach(c => {
+                c.angle += 0.048;
+                c.x = cx + Math.cos(c.angle) * c.baseRadius;
+                c.y = cy + Math.sin(c.angle) * c.baseRadius;
+                c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0)`;
+              });
+            } else if (elapsed < 1700) {
+              this.cursors.forEach(c => {
+                c.angle += 0.095;
+                c.x += (cx - c.x) * 0.14;
+                c.y += (cy - c.y) * 0.14;
+                c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0)`;
+              });
+            } else {
+              this.preloaderPhase = 'done';
+              this.preloader.style.opacity = '0';
+              setTimeout(() => { this.preloader.style.display = 'none'; }, 500);
+
+              while (this.cursors.length > this.swarmCount) {
+                const removed = this.cursors.pop();
+                removed.el.remove();
+              }
+              this.cursors.forEach(c => { c.state = 'idle'; });
+            }
+            return;
+          }
+
+          // PHASE 2: Deliberate, Scroll-Gated Swarm (2-3 active dispatches)
+          const activeBusyCount = this.cursors.filter(c => c.state === 'flying' || c.state === 'pausing').length;
+          const inHeroOnly = window.scrollY < this.hero.section.offsetHeight * 0.85;
+
+          if (activeBusyCount < 3 && now - this.lastDispatchTime > 240) {
+            const nextTask = this.queue.find(t => !t.claimed && !t.done);
+            const freeCursor = this.cursors.find(c => c.state === 'idle');
+            if (nextTask && freeCursor) {
+              nextTask.claimed = true;
+              freeCursor.task = nextTask;
+              freeCursor.startX = freeCursor.x;
+              freeCursor.startY = freeCursor.y;
+              freeCursor.flightStart = now;
+              freeCursor.flightDuration = 650 + Math.random() * 200;
+              freeCursor.state = 'flying';
+              this.lastDispatchTime = now;
+            }
+          }
+
+          for (let i = 0; i < this.cursors.length; i++) {
+            const c = this.cursors[i];
+            const hoverHeroFrame = inHeroOnly && this.hero.figmaFrameActive && c.state === 'idle' && i < 3;
+
+            c.el.style.opacity = (inHeroOnly && c.state === 'idle' && !hoverHeroFrame) ? '0' : '1';
+
+            if (hoverHeroFrame) {
+              // Hover 3 cursors cleanly along the portrait Figma frame edges (matching reference)
+              const b = this.hero.portraitBounds;
+              const anchors = [
+                { x: b.x - 16 + Math.sin(now * 0.002 + i) * 6, y: b.y + b.h * 0.38 + Math.cos(now * 0.0018) * 14 },
+                { x: b.x + b.w + 14 + Math.cos(now * 0.002 + i) * 6, y: b.y + b.h * 0.24 + Math.sin(now * 0.0019) * 14 },
+                { x: b.x + b.w * 0.56 + Math.sin(now * 0.0016) * 18, y: b.y + b.h * 0.58 + Math.cos(now * 0.0021) * 10 }
+              ];
+              const pt = anchors[i];
+              c.x += (pt.x - c.x) * 0.09;
+              c.y += (pt.y - c.y) * 0.09;
+            } else if (c.state === 'idle') {
+              const marginX = c.marginSide === 'left'
+                ? 24 + Math.sin(now * 0.0007 + c.driftSeed) * 14
+                : (window.innerWidth - 42) + Math.cos(now * 0.0007 + c.driftSeed) * 14;
+              const marginY = (window.innerHeight * 0.14) + ((c.id / this.swarmCount) * window.innerHeight * 0.72) + Math.sin(now * 0.0009 + c.driftSeed) * 24;
+              c.x += (marginX - c.x) * 0.03;
+              c.y += (marginY - c.y) * 0.03;
+            } else if (c.state === 'flying' && c.task) {
+              const t = clamp((now - c.flightStart) / c.flightDuration, 0, 1);
+              const ease = 1 - Math.pow(1 - t, 3);
+              const rect = c.task.el.getBoundingClientRect();
+              const targetX = rect.left + rect.width / 2;
+              const targetY = rect.top + rect.height / 2;
+
+              c.x = lerp(c.startX, targetX, ease);
+              c.y = lerp(c.startY, targetY, ease);
+
+              if (t >= 1) {
+                c.x = targetX;
+                c.y = targetY;
+                c.state = 'pausing';
+                c.pauseStart = now;
+                this.drawFigmaBox(c.task, Boolean(c.task.isFilterExpand));
+                this.spawnRipple(targetX, targetY);
+              }
+            } else if (c.state === 'pausing' && c.task) {
+              const holdTime = c.task.isFilterExpand ? 340 : 180;
+              if (now - c.pauseStart > holdTime) {
+                const doneTask = c.task;
+                doneTask.el.classList.add('built');
+                if (doneTask.box) {
+                  doneTask.box.classList.add('dissolving');
+                  const boxRef = doneTask.box;
+                  setTimeout(() => boxRef.remove(), 380);
+                }
+                doneTask.done = true;
+                c.task = null;
+                c.state = 'idle';
+                this.checkSectionDone(doneTask.secId);
+              }
+            }
+
+            c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0)`;
+          }
+        };
+        requestAnimationFrame(loop);
+      }
+    }
+
+    window.addEventListener('load', () => {
+      const heroController = new ParticleHeroController();
+      window.agentEngine = new AgentSwarmEngine(heroController);
+    });
+  </script>
+</body>
+</html>
