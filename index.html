@@ -119,14 +119,6 @@
     .init-dot-2 { animation-delay: 0.2s; }
     .init-dot-3 { animation-delay: 0.4s; }
 
-    /* Hero Scroll-Scrubbed Figma Frame Around Portrait */
-    #hero-figma-frame {
-      border: 1px solid rgba(56, 189, 248, 0.85);
-      background: rgba(56, 189, 248, 0.04);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.14);
-      will-change: opacity, transform;
-    }
-
     /* Sections 2-7 Scroll-Gated Build States */
     [data-build] {
       opacity: 0;
@@ -248,9 +240,6 @@
 
 <body class="bg-obsidian text-zinc-100 selection:bg-blood-bright selection:text-white relative">
 
-  <!-- Hidden File Input for Live Portrait Upload -->
-  <input id="portrait-file-input" type="file" accept="image/*" class="hidden" />
-
   <!-- ========================================================= -->
   <!-- 1. PRELOADER OVERLAY (16 Orbiting Cursors + JM Monogram)  -->
   <!-- ========================================================= -->
@@ -337,26 +326,12 @@
           </span>
         </div>
 
-        <!-- Layer C (z-15): Razor-Sharp Cutout Portrait Crossfade (./janaaa.png, uploaded PNG, or SVG cutout fallback) -->
+        <!-- Layer C (z-15): Razor-Sharp Cutout Portrait Crossfade (./janaaa.png or SVG cutout fallback) -->
         <div id="hero-portrait-wrap" style="opacity: 0; transform: scale(0.985);"
              class="absolute inset-x-0 bottom-0 h-[92vh] max-h-[840px] flex items-end justify-center pointer-events-none z-[15] will-change-transform">
           <img id="hero-portrait-img"
                alt="Janarthanan Mohan"
                class="h-full w-auto object-contain object-bottom portrait-cutout-mask select-none" />
-        </div>
-
-        <!-- Layer C2 (z-25): Figma Selection Bounding Frame Around Portrait During Assembly -->
-        <div id="hero-figma-frame" style="opacity: 0;"
-             class="absolute pointer-events-none z-[25]">
-          <span class="figma-handle tl"></span>
-          <span class="figma-handle tr"></span>
-          <span class="figma-handle bl"></span>
-          <span class="figma-handle br"></span>
-          <span id="hero-figma-dim-top" class="figma-badge">460×580</span>
-          <span id="hero-figma-dim-bottom"
-                class="absolute -bottom-5 left-1/2 -translate-x-1/2 bg-sky-500 text-zinc-100 font-mono text-[9px] font-semibold leading-none px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">
-            PORTRAIT_CUTOUT.PNG
-          </span>
         </div>
 
         <!-- Layer D (z-20): Full-Bleed Particle Portrait Canvas (3,200+ particles) -->
@@ -973,7 +948,7 @@
     <!-- ======================================================= -->
     <!-- 10. SECTION 7: CONTACT & FOOTER                         -->
     <!-- ======================================================= -->
-    <section id="contact" data-section="7" class="pt-24 pb-28 relative">
+    <section id="contact" data-section="7" class="pt-24 pb-16 relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-16">
           <!-- Col 1: CTA -->
@@ -1097,42 +1072,6 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- FLOATING BOTTOM HUD DOCK (With Load Photo, NO Replay)     -->
-  <!-- ========================================================= -->
-  <div id="hud-dock" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[96vw]">
-    <div class="px-3.5 py-2 rounded-full bg-card/90 backdrop-blur-md border border-hairline shadow-[0_12px_40px_rgba(0,0,0,0.92)] flex items-center gap-2.5 sm:gap-3.5">
-      <!-- 7 Clickable Section Progress Dots -->
-      <div class="flex items-center gap-1.5">
-        <button data-goto="hero" title="Hero" class="hud-dot w-2 h-2 rounded-full bg-zinc-700 hover:scale-125 transition-all"></button>
-        <button data-goto="projects" title="Projects" class="hud-dot w-2 h-2 rounded-full bg-zinc-700 hover:scale-125 transition-all"></button>
-        <button data-goto="stack" title="Tech Stack" class="hud-dot w-2 h-2 rounded-full bg-zinc-700 hover:scale-125 transition-all"></button>
-        <button data-goto="craft" title="SYNAPSE Craft" class="hud-dot w-2 h-2 rounded-full bg-zinc-700 hover:scale-125 transition-all"></button>
-        <button data-goto="about" title="About & Quote" class="hud-dot w-2 h-2 rounded-full bg-zinc-700 hover:scale-125 transition-all"></button>
-        <button data-goto="experience" title="Experience" class="hud-dot w-2 h-2 rounded-full bg-zinc-700 hover:scale-125 transition-all"></button>
-        <button data-goto="contact" title="Contact" class="hud-dot w-2 h-2 rounded-full bg-zinc-700 hover:scale-125 transition-all"></button>
-      </div>
-
-      <!-- Status Readout -->
-      <div id="hud-status" class="hidden md:block font-mono text-[10px] text-zinc-400 border-l border-hairline pl-3 whitespace-nowrap">
-        12 agents · 0/7 built
-      </div>
-
-      <!-- Controls: Pause/Play, Instant, Load Photo -->
-      <div class="flex items-center gap-1.5 border-l border-hairline pl-2.5">
-        <button id="hud-pause-btn" class="px-2.5 py-1 rounded-full bg-obsidian hover:bg-hovercard border border-hairline font-mono text-[10px] text-zinc-300 transition-colors">
-          Pause
-        </button>
-        <button id="hud-instant-btn" class="px-2.5 py-1 rounded-full bg-blood-deep/65 hover:bg-blood-bright border border-blood-bright/50 font-mono text-[10px] text-white transition-colors">
-          Instant
-        </button>
-        <button id="hud-photo-btn" title="Upload janaaa.png to preview live particles" class="px-2.5 py-1 rounded-full bg-obsidian hover:bg-hovercard border border-hairline hover:border-blood-glow font-mono text-[10px] text-zinc-200 transition-colors whitespace-nowrap">
-          Load Photo
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
   <!-- PROJECT DETAIL MODAL                                      -->
   <!-- ========================================================= -->
   <div id="project-modal" class="fixed inset-0 z-[65] bg-obsidian/80 backdrop-blur-sm hidden items-center justify-center p-4">
@@ -1205,10 +1144,8 @@
 
     /* ---------------------------------------------------------
      * 1. SCROLL-SCRUBBED PARTICLE-TO-CRISP-PORTRAIT ENGINE (3,200+ pts)
-     *    Auto Dark-BG Cutout Removal + Transparent PNG Support + Figma Frame
+     *    Auto Dark-BG Cutout Removal + Transparent PNG Support
      * --------------------------------------------------------- */
-    const STORAGE_KEY = 'jm_portrait_dataurl';
-
     class ParticleHeroController {
       constructor() {
         this.section = document.getElementById('hero');
@@ -1222,9 +1159,6 @@
         this.rimGlow = document.getElementById('hero-rim-glow');
         this.portraitWrap = document.getElementById('hero-portrait-wrap');
         this.portraitImg = document.getElementById('hero-portrait-img');
-        this.figmaFrame = document.getElementById('hero-figma-frame');
-        this.figmaDimTop = document.getElementById('hero-figma-dim-top');
-        this.figmaDimBottom = document.getElementById('hero-figma-dim-bottom');
         this.scrollCue = document.getElementById('hero-scroll-cue');
         this.bottomFade = document.getElementById('hero-bottom-fade');
         this.leftDetails = document.getElementById('hero-left-details');
@@ -1238,32 +1172,11 @@
         this.statsAnimated = false;
         this.activeImageSrc = null;
         this.portraitBounds = { x: 0, y: 0, w: 460, h: 580 };
-        this.figmaFrameActive = false;
 
-        this.initPhotoUploader();
         this.resize();
         window.addEventListener('resize', () => this.resize());
         window.addEventListener('scroll', () => this.onScroll(), { passive: true });
         this.onScroll();
-      }
-
-      initPhotoUploader() {
-        const fileInput = document.getElementById('portrait-file-input');
-        const photoBtn = document.getElementById('hud-photo-btn');
-
-        photoBtn.addEventListener('click', () => fileInput.click());
-
-        fileInput.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            const dataUrl = ev.target.result;
-            try { localStorage.setItem(STORAGE_KEY, dataUrl); } catch { /* ignore quota */ }
-            this.loadPortraitFromSrc(dataUrl, true);
-          };
-          reader.readAsDataURL(file);
-        });
       }
 
       resize() {
@@ -1274,8 +1187,7 @@
         this.canvas.height = this.height * dpr;
         this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const saved = (() => { try { return localStorage.getItem(STORAGE_KEY); } catch { return null; } })();
-        this.loadPortraitFromSrc(this.activeImageSrc || saved || './janaaa.png', false);
+        this.loadPortraitFromSrc(this.activeImageSrc || './janaaa.png');
       }
 
       // High-contrast monochrome editorial portrait cutout fallback (rendered crisp, not just dots)
@@ -1468,7 +1380,6 @@
         const offsetY = this.height - portraitH;
 
         this.portraitBounds = { x: offsetX, y: offsetY, w: portraitW, h: portraitH };
-        this.updateFigmaFrameBounds();
 
         this.particles = [];
         const stride = Math.max(1, candidates.length / targetCount);
@@ -1495,28 +1406,15 @@
         return true;
       }
 
-      updateFigmaFrameBounds() {
-        const b = this.portraitBounds;
-        const padX = Math.min(18, b.w * 0.04);
-        const padTop = 10;
-        this.figmaFrame.style.left = `${b.x - padX}px`;
-        this.figmaFrame.style.top = `${b.y + padTop}px`;
-        this.figmaFrame.style.width = `${b.w + padX * 2}px`;
-        this.figmaFrame.style.height = `${b.h - padTop - 16}px`;
-        this.figmaDimTop.textContent = `${Math.round(b.w)}×${Math.round(b.h)}`;
-      }
-
-      loadPortraitFromSrc(src, notifyUser = false) {
+      loadPortraitFromSrc(src) {
         const off = document.createElement('canvas');
         off.width = 560;
         off.height = 700;
         const octx = off.getContext('2d');
-        const photoBtn = document.getElementById('hud-photo-btn');
 
         const useFallback = () => {
           this.drawCrispEditorialFallback(octx, off.width, off.height);
           this.portraitImg.src = off.toDataURL('image/png');
-          this.figmaDimBottom.textContent = 'EDITORIAL_CUTOUT.SVG';
           this.sampleCanvas(off);
         };
 
@@ -1537,12 +1435,6 @@
             if (ok) {
               this.activeImageSrc = src;
               this.portraitImg.src = off.toDataURL('image/png');
-              this.figmaDimBottom.textContent = 'PORTRAIT_CUTOUT.PNG';
-              // Hide the preview-only Load Photo button automatically when hosted with ./janaaa.png
-              if (src === './janaaa.png' && photoBtn) {
-                photoBtn.classList.add('hidden');
-              }
-              if (notifyUser) showToast('Portrait cutout ready — 3,200 particles rebuilt!');
             } else {
               useFallback();
             }
@@ -1634,14 +1526,7 @@
         this.portraitWrap.style.opacity = materializeT;
         this.portraitWrap.style.transform = `scale(${lerp(0.985, 1, materializeT)})`;
 
-        // 3. Cyan Figma Selection Box Around Portrait During Assembly (p = 0.25 -> 0.72)
-        const frameIn = smoothstep(0.24, 0.36, p);
-        const frameOut = 1 - smoothstep(0.68, 0.80, p);
-        const frameAlpha = frameIn * frameOut;
-        this.figmaFrame.style.opacity = frameAlpha;
-        this.figmaFrameActive = frameAlpha > 0.15;
-
-        // 4. Gliding Name (Dead-Center -> Left Column)
+        // 3. Gliding Name (Dead-Center -> Left Column)
         const nameT = smoothstep(0.08, 0.48, p);
         const targetRect = this.nameTarget.getBoundingClientRect();
         const isDesktop = this.width >= 1024;
@@ -2092,9 +1977,6 @@
         this.preloader = document.getElementById('preloader');
         this.cursorLayer = document.getElementById('cursor-layer');
         this.wireframeLayer = document.getElementById('wireframe-layer');
-        this.hudStatus = document.getElementById('hud-status');
-        this.pauseBtn = document.getElementById('hud-pause-btn');
-        this.instantBtn = document.getElementById('hud-instant-btn');
 
         this.preloaderCount = 16;
         this.swarmCount = 12;
@@ -2112,7 +1994,6 @@
         this.initCursors(this.preloaderCount);
         this.initObserver();
         this.initAutoReplayScrollListener();
-        this.initHudControls();
 
         if (this.instantMode) {
           this.preloader.style.display = 'none';
@@ -2137,7 +2018,7 @@
         this.cursors = [];
         const cx = window.innerWidth / 2;
         const cy = window.innerHeight / 2;
-        const radius = window.innerWidth < 768 ? 88 : 126;
+        const radius = Math.min(window.innerWidth * 0.36, window.innerHeight * 0.36, 300);
 
         for (let i = 0; i < count; i++) {
           const el = this.createCursorEl();
@@ -2224,8 +2105,6 @@
           void el.offsetWidth;
           el.classList.remove('reset-instant');
         });
-
-        this.updateHud();
       }
 
       // Dispatches 3-4 cursors to frame & expand newly filtered project cards
@@ -2254,31 +2133,9 @@
         });
       }
 
-      initHudControls() {
-        document.querySelectorAll('.hud-dot').forEach(dot => {
-          dot.addEventListener('click', () => {
-            const target = document.getElementById(dot.dataset.goto);
-            if (target) target.scrollIntoView({ behavior: 'smooth' });
-          });
-        });
-
-        this.pauseBtn.addEventListener('click', () => {
-          if (this.instantMode) return;
-          this.paused = !this.paused;
-          this.pauseBtn.textContent = this.paused ? 'Play' : 'Pause';
-          showToast(this.paused ? 'Agent swarm paused' : 'Agent swarm resumed');
-        });
-
-        this.instantBtn.addEventListener('click', () => {
-          this.toggleInstantMode(!this.instantMode);
-        });
-      }
-
       toggleInstantMode(enable) {
         this.instantMode = enable;
         this.paused = false;
-        this.pauseBtn.textContent = 'Pause';
-        this.instantBtn.textContent = enable ? 'Swarm On' : 'Instant';
 
         if (enable) {
           this.queue.forEach(t => t.box && t.box.remove());
@@ -2287,26 +2144,9 @@
           this.cursors.forEach(c => { c.task = null; c.state = 'idle'; c.el.style.opacity = '0'; });
           document.querySelectorAll('[data-build]').forEach(el => el.classList.add('built'));
           SECTION_IDS.forEach(id => this.builtSections.add(id));
-          showToast('Instant Mode active — all sections revealed');
         } else {
           this.cursors.forEach(c => { c.el.style.opacity = '1'; });
-          showToast('Swarm Mode active — scroll to watch sections build');
         }
-        this.updateHud();
-      }
-
-      updateHud() {
-        const count = this.builtSections.size;
-        this.hudStatus.textContent = this.instantMode
-          ? `Instant mode · 7/7 built`
-          : `${this.swarmCount} agents · ${count}/7 built`;
-
-        document.querySelectorAll('.hud-dot').forEach(dot => {
-          const isBuilt = this.builtSections.has(dot.dataset.goto);
-          dot.classList.toggle('bg-blood-glow', isBuilt);
-          dot.classList.toggle('shadow-[0_0_8px_#EF4444]', isBuilt);
-          dot.classList.toggle('bg-zinc-700', !isBuilt);
-        });
       }
 
       queueSection(secId) {
@@ -2317,7 +2157,6 @@
         if (!elements.length) {
           this.builtSections.add(secId);
           this.activeSections.delete(secId);
-          this.updateHud();
           return;
         }
 
@@ -2366,7 +2205,6 @@
         if (!remaining) {
           this.builtSections.add(secId);
           this.activeSections.delete(secId);
-          this.updateHud();
         }
       }
 
@@ -2375,7 +2213,6 @@
           requestAnimationFrame(loop);
 
           this.hero.update(now);
-          this.updateHud();
 
           if (this.paused || this.instantMode) return;
 
@@ -2434,22 +2271,10 @@
 
           for (let i = 0; i < this.cursors.length; i++) {
             const c = this.cursors[i];
-            const hoverHeroFrame = inHeroOnly && this.hero.figmaFrameActive && c.state === 'idle' && i < 3;
 
-            c.el.style.opacity = (inHeroOnly && c.state === 'idle' && !hoverHeroFrame) ? '0' : '1';
+            c.el.style.opacity = (inHeroOnly && c.state === 'idle') ? '0' : '1';
 
-            if (hoverHeroFrame) {
-              // Hover 3 cursors cleanly along the portrait Figma frame edges (matching reference)
-              const b = this.hero.portraitBounds;
-              const anchors = [
-                { x: b.x - 16 + Math.sin(now * 0.002 + i) * 6, y: b.y + b.h * 0.38 + Math.cos(now * 0.0018) * 14 },
-                { x: b.x + b.w + 14 + Math.cos(now * 0.002 + i) * 6, y: b.y + b.h * 0.24 + Math.sin(now * 0.0019) * 14 },
-                { x: b.x + b.w * 0.56 + Math.sin(now * 0.0016) * 18, y: b.y + b.h * 0.58 + Math.cos(now * 0.0021) * 10 }
-              ];
-              const pt = anchors[i];
-              c.x += (pt.x - c.x) * 0.09;
-              c.y += (pt.y - c.y) * 0.09;
-            } else if (c.state === 'idle') {
+            if (c.state === 'idle') {
               const marginX = c.marginSide === 'left'
                 ? 24 + Math.sin(now * 0.0007 + c.driftSeed) * 14
                 : (window.innerWidth - 42) + Math.cos(now * 0.0007 + c.driftSeed) * 14;
